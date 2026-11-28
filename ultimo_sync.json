@@ -1,14 +1,14 @@
 {
-  "fecha_utc": "2026-11-28 04:37:42 UTC",
-  "fecha_chile": "2026-11-28 01:37 Chile",
+  "fecha_utc": "2026-11-28 18:43:25 UTC",
+  "fecha_chile": "2026-11-28 15:43 Chile",
   "estado": "OK",
   "carpeta_destino": "apuntes_moodle",
   "push_multirepo_activo": true,
   "resumen": {
     "cursos_revisados": 6,
-    "nuevos_subidos": 6,
+    "nuevos_subidos": 0,
     "actualizados": 0,
-    "sin_cambios": 112,
+    "sin_cambios": 118,
     "ignorados": 16,
     "errores": 0
   },
@@ -134,9 +134,9 @@
     "PROYECTOS-2026": {
       "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
       "total_detectados": 35,
-      "nuevos": 6,
+      "nuevos": 0,
       "actualizados": 0,
-      "sin_cambios": 29,
+      "sin_cambios": 35,
       "archivos": [
         "Clase1 (18 ago).pdf",
         "Clase2.pdf",
@@ -189,13 +189,6 @@
       ]
     }
   },
-  "novedades": [
-    "[NUEVO] PROYECTOS-2026/apuntes_moodle/EvaluaciÃ³n Social Mangueras rev.docx",
-    "[NUEVO] PROYECTOS-2026/apuntes_moodle/Proyecto textil - REV.docx",
-    "[NUEVO] PROYECTOS-2026/apuntes_moodle/Informe ValorizaciÃ³n Cascara de Huevo Rev.docx",
-    "[NUEVO] PROYECTOS-2026/apuntes_moodle/Vargas,MuÃ±oz,Jofre, REV.docx",
-    "[NUEVO] PROYECTOS-2026/apuntes_moodle/INFORME PROYECTO PAPEL CIRCULAR REV.docx",
-    "[NUEVO] PROYECTOS-2026/apuntes_moodle/Proyecto Aceite.docx"
-  ],
+  "novedades": [],
   "nota": ""
 }
