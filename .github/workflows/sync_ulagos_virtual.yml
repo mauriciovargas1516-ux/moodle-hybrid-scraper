@@ -5,6 +5,11 @@ on:
     # Corre todos los días a las 08:00 y 20:00 hora de Chile (11:00 y 23:00 UTC)
     - cron: "0 11,23 * * *"
   workflow_dispatch:
+    inputs:
+      prueba_ntfy:
+        description: "Mandar notificación de prueba al celular aunque no haya novedades"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,6 +40,8 @@ jobs:
           GH_PAT_SYNC: ${{ secrets.GH_PAT_SYNC }}
           GH_OWNER: "mauriciovargas1516-ux"
           CARPETA_DESTINO_REPO: "apuntes_moodle"
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TEST: ${{ inputs.prueba_ntfy || 'false' }}
         run: python sync_headless_github.py
 
       - name: Guardar registro de última sincronización
