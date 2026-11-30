@@ -2,8 +2,8 @@ name: Robot Sincronizador ULagos Virtual
 
 on:
   schedule:
-    # Corre todos los días a las 08:00 y 20:00 hora de Chile (11:00 y 23:00 UTC)
-    - cron: "0 11,23 * * *"
+    # Corre cada 3 horas entre las 08:00 y 23:00 hora de Chile (UTC-3: 11, 14, 17, 20, 23 y 02 UTC)
+    - cron: "0 2,11,14,17,20,23 * * *"
   workflow_dispatch:
     inputs:
       prueba_ntfy:
