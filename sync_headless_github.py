@@ -3,7 +3,7 @@
 sync_headless_github.py
 Robot automático (GitHub Actions) para sincronizar apuntes de ULagos Virtual (Moodle)
 y repartir archivos nuevos/actualizados hacia los repositorios de cada ramo vía GitHub API,
-con alertas push instantáneas vía ntfy.
+con alertas push detalladas vía ntfy (módulo, ubicación y botones de acceso directo).
 """
 
 import base64
@@ -48,6 +48,12 @@ def limpiar_nombre(nombre: str) -> str:
     limpio = re.sub(r'[\\/*?:"<>|]', "", str(nombre)).strip()
     limpio = re.sub(r"\s+", " ", limpio)
     return limpio[:120] if limpio else "documento"
+
+
+def limpiar_texto_ui(texto: str, max_len: int = 80) -> str:
+    limpio = re.sub(r"\s+", " ", str(texto or "")).strip()
+    limpio = re.sub(r"^(Ir a|Mostrar solo|Sección actual)\s*[:\-]?\s*", "", limpio, flags=re.IGNORECASE)
+    return limpio[:max_len] if limpio else ""
 
 
 def detectar_repo_destino(nombre_curso: str):
@@ -170,21 +176,96 @@ def iniciar_sesion_moodle(usuario: str, dominio: str, clave: str):
     return sesion, html_dash
 
 
+def detectar_pestana_activa(soup: BeautifulSoup) -> str:
+    """Detecta el nombre de la pestaña activa en cursos Moodle con formato Onetopic/Tabs."""
+    selectores = [
+        ".nav-tabs .nav-link.active",
+        "ul.nav-tabs li.active a",
+        ".tabs .tab.active",
+        ".single-section .sectionname",
+        ".course-content .section.main .sectionname",
+    ]
+    for sel in selectores:
+        el = soup.select_one(sel)
+        if el:
+            txt = limpiar_texto_ui(el.get_text(" ", strip=True))
+            if txt:
+                return txt
+    return ""
+
+
+def obtener_modulo_de_enlace(tag, fallback: str = "General") -> str:
+    """Sube por el árbol DOM desde un enlace para encontrar el nombre del módulo/sección."""
+    actual = tag
+    for _ in range(12):
+        if actual is None:
+            break
+        actual = actual.parent
+        if actual is None or not getattr(actual, "attrs", None):
+            break
+
+        clases = actual.get("class") or []
+        el_id = str(actual.get("id") or "")
+        data_for = str(actual.get("data-for") or "")
+
+        es_seccion = (
+            re.match(r"^section-\d+$", el_id) is not None
+            or data_for == "section"
+            or any(c in ("section", "course-section", "single-section") for c in clases)
+        )
+        if es_seccion:
+            data_name = actual.get("data-sectionname") or actual.get("aria-label")
+            if data_name:
+                limpio = limpiar_texto_ui(data_name)
+                if limpio:
+                    return limpio
+            for sel in (".sectionname", ".section-title", "h3", "h2"):
+                cab = actual.select_one(sel)
+                if cab:
+                    limpio = limpiar_texto_ui(cab.get_text(" ", strip=True))
+                    if limpio:
+                        return limpio
+
+    return limpiar_texto_ui(fallback) or "General"
+
+
 def extraer_pestanas_curso(url_curso: str, soup: BeautifulSoup) -> list:
+    """Devuelve lista ordenada de tuplas (url_seccion, titulo_pestana)."""
     qs_base = parse_qs(urlparse(url_curso).query)
     curso_id = qs_base.get("id", [None])[0]
-    urls_sec = set()
+    urls_sec = {}
 
     for a in soup.find_all("a", href=True):
         href_abs = urljoin(url_curso, a["href"])
+        es_sec = False
         if "course/section.php" in href_abs:
-            urls_sec.add(href_abs)
+            es_sec = True
         elif curso_id and "course/view.php" in href_abs and "section=" in href_abs:
             qs_link = parse_qs(urlparse(href_abs).query)
             if qs_link.get("id", [None])[0] == curso_id:
-                urls_sec.add(href_abs)
+                es_sec = True
 
-    return sorted(urls_sec)
+        if es_sec:
+            titulo = limpiar_texto_ui(a.get("title") or a.get_text(" ", strip=True))
+            if href_abs not in urls_sec or (not urls_sec[href_abs] and titulo):
+                urls_sec[href_abs] = titulo
+
+    return sorted(urls_sec.items(), key=lambda x: x[0])
+
+
+def extraer_nombre_carpeta(soup_carpeta: BeautifulSoup, fallback: str = "") -> str:
+    for sel in (".page-header-headings h1", "#region-main h2", "h2", "h1"):
+        el = soup_carpeta.select_one(sel)
+        if el:
+            txt = limpiar_texto_ui(el.get_text(" ", strip=True), max_len=65)
+            if txt and txt.lower() not in ("navegación", "área personal"):
+                return txt
+    if soup_carpeta.title:
+        txt = soup_carpeta.title.get_text(" ", strip=True).split(":")[-1]
+        txt = limpiar_texto_ui(txt, max_len=65)
+        if txt:
+            return txt
+    return limpiar_texto_ui(fallback, max_len=65) or "Carpeta Moodle"
 
 
 def descargar_recurso_memoria(sesion: requests.Session, url: str, num: int, nombre_sugerido=None):
@@ -349,7 +430,17 @@ class ClienteGitHubSync:
         return "error"
 
 
-def enviar_ntfy(titulo: str, mensaje: str, prioridad: str = "default", click_url: str = ""):
+def sanitizar_url_ntfy(url: str) -> str:
+    return (url or "").replace(";", "%3B").replace(",", "%2C").strip()
+
+
+def enviar_ntfy(
+    titulo: str,
+    mensaje: str,
+    prioridad: str = "default",
+    click_url: str = "",
+    acciones: list = None,
+):
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if not topic:
         return
@@ -359,7 +450,15 @@ def enviar_ntfy(titulo: str, mensaje: str, prioridad: str = "default", click_url
         "Tags": "books,mortar_board",
     }
     if click_url:
-        headers["Click"] = click_url
+        headers["Click"] = sanitizar_url_ntfy(click_url)
+    if acciones:
+        partes = []
+        for etiqueta, url in acciones[:3]:
+            url_limpia = sanitizar_url_ntfy(url)
+            if url_limpia:
+                partes.append(f"view, {etiqueta}, {url_limpia}")
+        if partes:
+            headers["Actions"] = "; ".join(partes).encode("utf-8")
     try:
         r = requests.post(
             f"https://ntfy.sh/{quote(topic)}",
@@ -373,38 +472,91 @@ def enviar_ntfy(titulo: str, mensaje: str, prioridad: str = "default", click_url
 
 
 def notificar_novedades_ntfy(reporte: dict, gh_owner: str):
-    novedades = reporte.get("novedades", [])
+    detalles = reporte.get("novedades_detalle", [])
     modo_prueba = os.environ.get("NTFY_TEST", "false").lower() == "true"
 
-    if novedades:
-        lineas = []
-        primer_link = ""
-        for item in novedades[:10]:
-            etiqueta, resto = item.split(" ", 1)
-            repo, ruta = resto.split("/", 1)
-            link = f"https://github.com/{gh_owner}/{repo}/blob/main/{quote(ruta)}"
-            if not primer_link:
-                primer_link = link
-            lineas.append(f"• {etiqueta} {repo}: {os.path.basename(ruta)}")
-        if len(novedades) > 10:
-            lineas.append(f"... y {len(novedades) - 10} archivos más.")
+    if detalles:
+        bloques = []
+        primer_link_gh = ""
+        primer_link_moodle = ""
+
+        for idx, item in enumerate(detalles[:6]):
+            link_gh = f"https://github.com/{gh_owner}/{item['repo']}/blob/main/{quote(item['ruta_repo'])}"
+            link_moodle = item.get("url_moodle") or "https://www.ulagosvirtual.cl/my/"
+            if idx == 0:
+                primer_link_gh = link_gh
+                primer_link_moodle = link_moodle
+
+            bloques.append(
+                f"• {item['etiqueta']} {item['repo']}\n"
+                f"  Módulo: {item['modulo']}\n"
+                f"  Ubicación: {item['ubicacion']}\n"
+                f"  Archivo: {item['archivo']}"
+            )
+
+        if len(detalles) > 6:
+            bloques.append(f"... y {len(detalles) - 6} archivo(s) más.")
+
+        acciones = [("Ver en GitHub", primer_link_gh)]
+        if primer_link_moodle:
+            acciones.append(("Ir a Moodle", primer_link_moodle))
+
         enviar_ntfy(
-            titulo=f"ULagos Virtual: {len(novedades)} novedad(es)",
-            mensaje="\n".join(lineas),
+            titulo=f"ULagos Virtual: {len(detalles)} novedad(es)",
+            mensaje="\n\n".join(bloques),
             prioridad="high",
-            click_url=primer_link,
+            click_url=primer_link_gh,
+            acciones=acciones,
         )
     elif modo_prueba:
         res = reporte["resumen"]
+        url_repo = f"https://github.com/{gh_owner}/moodle-hybrid-scraper"
         enviar_ntfy(
             titulo="Robot ULagos OK (Prueba)",
             mensaje=(
                 f"Corrida: {reporte['fecha_chile']}\n"
+                f"Frecuencia: cada 3 h (08:00 a 23:00 CL)\n"
                 f"Cursos revisados: {res['cursos_revisados']}\n"
                 f"Archivos al día: {res['sin_cambios']} (sin novedades)."
             ),
-            click_url=f"https://github.com/{gh_owner}/moodle-hybrid-scraper",
+            click_url=url_repo,
+            acciones=[
+                ("Ver en GitHub", url_repo),
+                ("Ir a Moodle", "https://www.ulagosvirtual.cl/my/"),
+            ],
         )
+
+
+def recolectar_recursos_pagina(
+    soup: BeautifulSoup,
+    url_base: str,
+    modulo_default: str,
+    ubicacion_default: str,
+    links_recurso: dict,
+    links_carpetas: dict,
+):
+    """Registra recursos y carpetas encontrados en una página/sección junto con su módulo."""
+    for a in soup.find_all("a", href=True):
+        href = a["href"]
+        href_abs = urljoin(url_base, href)
+
+        if any(k in href for k in ("resource/view.php", "pluginfile.php", "url/view.php")):
+            if href_abs not in links_recurso:
+                modulo = obtener_modulo_de_enlace(a, fallback=modulo_default)
+                links_recurso[href_abs] = {
+                    "modulo": modulo,
+                    "ubicacion": ubicacion_default,
+                    "url_moodle": url_base,
+                }
+        elif "folder/view.php" in href:
+            if href_abs not in links_carpetas:
+                modulo = obtener_modulo_de_enlace(a, fallback=modulo_default)
+                nombre_link = limpiar_texto_ui(a.get_text(" ", strip=True), max_len=65)
+                links_carpetas[href_abs] = {
+                    "modulo": modulo,
+                    "nombre_link": nombre_link,
+                    "url_seccion": url_base,
+                }
 
 
 def main():
@@ -434,6 +586,7 @@ def main():
         },
         "repos": {},
         "novedades": [],
+        "novedades_detalle": [],
         "nota": "",
     }
 
@@ -458,6 +611,8 @@ def main():
             "Error en Robot ULagos",
             f"Falló el login en Moodle: {str(e)[:140]}",
             prioridad="high",
+            click_url="https://www.ulagosvirtual.cl/login/index.php",
+            acciones=[("Abrir ULagos Virtual", "https://www.ulagosvirtual.cl/login/index.php")],
         )
         sys.exit(1)
 
@@ -490,33 +645,52 @@ def main():
             continue
 
         soup = BeautifulSoup(html_curso, "html.parser")
-        enlaces_raw = soup.find_all("a", href=True)
+        modulo_inicial = detectar_pestana_activa(soup) or "General"
 
-        links_recurso = set(
-            urljoin(url_curso, a["href"]) for a in enlaces_raw
-            if any(k in a["href"] for k in ("resource/view.php", "pluginfile.php", "url/view.php"))
+        links_recurso = {}
+        links_carpetas = {}
+
+        recolectar_recursos_pagina(
+            soup=soup,
+            url_base=url_curso,
+            modulo_default=modulo_inicial,
+            ubicacion_default="Sección del curso",
+            links_recurso=links_recurso,
+            links_carpetas=links_carpetas,
         )
-        links_carpetas = set(
-            urljoin(url_curso, a["href"]) for a in enlaces_raw if "folder/view.php" in a["href"]
-        )
+
+        # Recorrer pestañas / secciones secundarias del curso
         links_pestanas = extraer_pestanas_curso(url_curso, soup)
-
-        for carp_url in links_carpetas:
+        for sec_url, titulo_pestana in links_pestanas:
             try:
-                r_c = sesion.get(carp_url, verify=False, timeout=20)
-                for a in BeautifulSoup(r_c.text, "html.parser").find_all("a", href=True):
-                    if "pluginfile.php" in a["href"] and "forcedownload=1" in a["href"]:
-                        l_full = urljoin(carp_url, a["href"])
-                        links_recurso.add(l_full.split("?")[0])
+                r_s = sesion.get(sec_url, verify=False, timeout=20)
+                soup_sec = BeautifulSoup(r_s.text, "html.parser")
+                modulo_sec = titulo_pestana or detectar_pestana_activa(soup_sec) or "Módulo del curso"
+                recolectar_recursos_pagina(
+                    soup=soup_sec,
+                    url_base=sec_url,
+                    modulo_default=modulo_sec,
+                    ubicacion_default="Pestaña del curso",
+                    links_recurso=links_recurso,
+                    links_carpetas=links_carpetas,
+                )
             except Exception:
                 pass
 
-        for sec_url in links_pestanas:
+        # Recorrer carpetas encontradas tanto en la portada como dentro de pestañas
+        for carp_url, meta_carp in sorted(links_carpetas.items()):
             try:
-                r_s = sesion.get(sec_url, verify=False, timeout=20)
-                for a in BeautifulSoup(r_s.text, "html.parser").find_all("a", href=True):
-                    if any(k in a["href"] for k in ("resource/view.php", "pluginfile.php", "url/view.php")):
-                        links_recurso.add(urljoin(sec_url, a["href"]))
+                r_c = sesion.get(carp_url, verify=False, timeout=20)
+                soup_carp = BeautifulSoup(r_c.text, "html.parser")
+                nombre_carpeta = extraer_nombre_carpeta(soup_carp, fallback=meta_carp.get("nombre_link", ""))
+                for a in soup_carp.find_all("a", href=True):
+                    if "pluginfile.php" in a["href"] and "forcedownload=1" in a["href"]:
+                        l_full = urljoin(carp_url, a["href"]).split("?")[0]
+                        links_recurso[l_full] = {
+                            "modulo": meta_carp.get("modulo") or "General",
+                            "ubicacion": f'Carpeta "{nombre_carpeta}"',
+                            "url_moodle": carp_url,
+                        }
             except Exception:
                 pass
 
@@ -526,7 +700,7 @@ def main():
         )
 
         vistos_en_curso = set()
-        for idx_l, link in enumerate(sorted(links_recurso), start=1):
+        for idx_l, (link, meta_recurso) in enumerate(sorted(links_recurso.items()), start=1):
             est, nom, data = descargar_recurso_memoria(sesion, link, idx_l)
             if est != "ok" or not nom or data is None:
                 reporte["resumen"]["ignorados"] += 1
@@ -539,16 +713,32 @@ def main():
 
             if gh_client and repo_dest:
                 res_up = gh_client.subir_si_cambio(repo_dest, carpeta_dest, nom, data)
-                if res_up == "nuevo":
-                    reporte["resumen"]["nuevos_subidos"] += 1
-                    info_repo["nuevos"] += 1
-                    reporte["novedades"].append(f"[NUEVO] {repo_dest}/{carpeta_dest}/{nom}")
-                    print(f"  [NUEVO] {repo_dest}/{carpeta_dest}/{nom}")
-                elif res_up == "actualizado":
-                    reporte["resumen"]["actualizados"] += 1
-                    info_repo["actualizados"] += 1
-                    reporte["novedades"].append(f"[ACTUALIZADO] {repo_dest}/{carpeta_dest}/{nom}")
-                    print(f"  [ACTUALIZADO] {repo_dest}/{carpeta_dest}/{nom}")
+                if res_up in ("nuevo", "actualizado"):
+                    etiqueta = "[NUEVO]" if res_up == "nuevo" else "[ACTUALIZADO]"
+                    if res_up == "nuevo":
+                        reporte["resumen"]["nuevos_subidos"] += 1
+                        info_repo["nuevos"] += 1
+                    else:
+                        reporte["resumen"]["actualizados"] += 1
+                        info_repo["actualizados"] += 1
+
+                    ruta_repo = f"{carpeta_dest}/{nom}"
+                    modulo = meta_recurso.get("modulo") or "General"
+                    ubicacion = meta_recurso.get("ubicacion") or "Sección del curso"
+                    url_moodle = meta_recurso.get("url_moodle") or url_curso
+
+                    reporte["novedades"].append(f"{etiqueta} {repo_dest}/{ruta_repo}")
+                    reporte["novedades_detalle"].append({
+                        "etiqueta": etiqueta,
+                        "repo": repo_dest,
+                        "curso": nombre_curso,
+                        "modulo": modulo,
+                        "ubicacion": ubicacion,
+                        "archivo": nom,
+                        "ruta_repo": ruta_repo,
+                        "url_moodle": url_moodle,
+                    })
+                    print(f"  {etiqueta} {repo_dest}/{ruta_repo} | Módulo: {modulo} | {ubicacion}")
                 elif res_up == "sin_cambios":
                     reporte["resumen"]["sin_cambios"] += 1
                     info_repo["sin_cambios"] += 1
