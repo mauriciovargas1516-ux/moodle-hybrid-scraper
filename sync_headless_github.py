@@ -2,7 +2,8 @@
 """
 sync_headless_github.py
 Robot automático (GitHub Actions) para sincronizar apuntes de ULagos Virtual (Moodle)
-y repartir archivos nuevos/actualizados hacia los repositorios de cada ramo vía GitHub API.
+y repartir archivos nuevos/actualizados hacia los repositorios de cada ramo vía GitHub API,
+con alertas push instantáneas vía ntfy.
 """
 
 import base64
@@ -348,6 +349,64 @@ class ClienteGitHubSync:
         return "error"
 
 
+def enviar_ntfy(titulo: str, mensaje: str, prioridad: str = "default", click_url: str = ""):
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    if not topic:
+        return
+    headers = {
+        "Title": titulo.encode("utf-8"),
+        "Priority": prioridad,
+        "Tags": "books,mortar_board",
+    }
+    if click_url:
+        headers["Click"] = click_url
+    try:
+        r = requests.post(
+            f"https://ntfy.sh/{quote(topic)}",
+            data=mensaje.encode("utf-8"),
+            headers=headers,
+            timeout=15,
+        )
+        print(f"[NTFY] Estado envío: {r.status_code}")
+    except Exception as e:
+        print(f"[NTFY] Error al enviar: {e}")
+
+
+def notificar_novedades_ntfy(reporte: dict, gh_owner: str):
+    novedades = reporte.get("novedades", [])
+    modo_prueba = os.environ.get("NTFY_TEST", "false").lower() == "true"
+
+    if novedades:
+        lineas = []
+        primer_link = ""
+        for item in novedades[:10]:
+            etiqueta, resto = item.split(" ", 1)
+            repo, ruta = resto.split("/", 1)
+            link = f"https://github.com/{gh_owner}/{repo}/blob/main/{quote(ruta)}"
+            if not primer_link:
+                primer_link = link
+            lineas.append(f"• {etiqueta} {repo}: {os.path.basename(ruta)}")
+        if len(novedades) > 10:
+            lineas.append(f"... y {len(novedades) - 10} archivos más.")
+        enviar_ntfy(
+            titulo=f"ULagos Virtual: {len(novedades)} novedad(es)",
+            mensaje="\n".join(lineas),
+            prioridad="high",
+            click_url=primer_link,
+        )
+    elif modo_prueba:
+        res = reporte["resumen"]
+        enviar_ntfy(
+            titulo="Robot ULagos OK (Prueba)",
+            mensaje=(
+                f"Corrida: {reporte['fecha_chile']}\n"
+                f"Cursos revisados: {res['cursos_revisados']}\n"
+                f"Archivos al día: {res['sin_cambios']} (sin novedades)."
+            ),
+            click_url=f"https://github.com/{gh_owner}/moodle-hybrid-scraper",
+        )
+
+
 def main():
     usuario = os.environ.get("MOODLE_USER", "").strip()
     clave = os.environ.get("MOODLE_PASS", "").strip()
@@ -395,6 +454,11 @@ def main():
         with open("ultimo_sync.json", "w", encoding="utf-8") as f:
             json.dump(reporte, f, ensure_ascii=False, indent=2)
         print(f"Fallo de login: {e}")
+        enviar_ntfy(
+            "Error en Robot ULagos",
+            f"Falló el login en Moodle: {str(e)[:140]}",
+            prioridad="high",
+        )
         sys.exit(1)
 
     soup_dash = BeautifulSoup(html_dash, "html.parser")
@@ -494,6 +558,8 @@ def main():
     reporte["estado"] = "OK"
     with open("ultimo_sync.json", "w", encoding="utf-8") as f:
         json.dump(reporte, f, ensure_ascii=False, indent=2)
+
+    notificar_novedades_ntfy(reporte, gh_owner)
 
     print("\n=== RESUMEN ROBOT MOODLE ===")
     print(json.dumps(reporte["resumen"], ensure_ascii=False, indent=2))
