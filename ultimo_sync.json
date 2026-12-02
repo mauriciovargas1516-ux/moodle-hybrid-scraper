@@ -1,14 +1,14 @@
 {
-  "fecha_utc": "2026-12-02 08:19:43 UTC",
-  "fecha_chile": "2026-12-02 05:19 Chile",
+  "fecha_utc": "2026-12-02 11:59:10 UTC",
+  "fecha_chile": "2026-12-02 08:59 Chile",
   "estado": "OK",
   "carpeta_destino": "apuntes_moodle",
   "push_multirepo_activo": true,
   "resumen": {
     "cursos_revisados": 6,
-    "nuevos_subidos": 2,
+    "nuevos_subidos": 28,
     "actualizados": 0,
-    "sin_cambios": 117,
+    "sin_cambios": 91,
     "ignorados": 17,
     "errores": 0
   },
@@ -16,16 +16,21 @@
     "GESTION-TRIBUTARIA-2026": {
       "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
       "total_detectados": 20,
-      "nuevos": 0,
+      "nuevos": 1,
       "actualizados": 0,
-      "sin_cambios": 20,
+      "sin_cambios": 19,
+      "resumen_ra": {
+        "RA1": 4,
+        "RA2": 8,
+        "General": 8
+      },
       "archivos": [
         "Clase Facultades Fiscalizadoras GTD.pdf",
         "Clase Infracciones Sanciones Delitos GTD.pdf",
         "Clase Notificaciones GTD.pdf",
         "Caso GTTD Emision Facturas Falsas (Datos).pdf",
         "Apunte IVA 2026.pdf",
-        "Clase 0 Check List Controles EvasiÃ³n IVA.pdf",
+        "Clase 0 Check List Controles Evasión IVA.pdf",
         "IVA y Toma de Deciones GTD e.pdf",
         "Ejerc-01 Ejercicio IVA (Datos).xls",
         "Ejerc-02 Ejercicio IVA (Pauta) 211026 (Datos).xlsx",
@@ -40,6 +45,188 @@
         "apunte_18.pdf",
         "apunte_19.pdf",
         "apunte_20.pdf"
+      ],
+      "archivos_detalle": [
+        {
+          "archivo": "Clase Facultades Fiscalizadoras GTD.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/Clase Facultades Fiscalizadoras GTD.pdf"
+        },
+        {
+          "archivo": "Clase Infracciones Sanciones Delitos GTD.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/Clase Infracciones Sanciones Delitos GTD.pdf"
+        },
+        {
+          "archivo": "Clase Notificaciones GTD.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/Clase Notificaciones GTD.pdf"
+        },
+        {
+          "archivo": "Caso GTTD Emision Facturas Falsas (Datos).pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/Caso GTTD Emision Facturas Falsas (Datos).pdf"
+        },
+        {
+          "archivo": "Apunte IVA 2026.pdf",
+          "ra": "RA2",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/Apunte IVA 2026.pdf"
+        },
+        {
+          "archivo": "Clase 0 Check List Controles Evasión IVA.pdf",
+          "ra": "RA2",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/Clase 0 Check List Controles Evasión IVA.pdf"
+        },
+        {
+          "archivo": "IVA y Toma de Deciones GTD e.pdf",
+          "ra": "RA2",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/IVA y Toma de Deciones GTD e.pdf"
+        },
+        {
+          "archivo": "Ejerc-01 Ejercicio IVA (Datos).xls",
+          "ra": "RA2",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/Ejerc-01 Ejercicio IVA (Datos).xls"
+        },
+        {
+          "archivo": "Ejerc-02 Ejercicio IVA (Pauta) 211026 (Datos).xlsx",
+          "ra": "RA2",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/Ejerc-02 Ejercicio IVA (Pauta) 211026 (Datos).xlsx"
+        },
+        {
+          "archivo": "Ejerc-03 Ejercicio IVA (Datos).xlsx",
+          "ra": "RA2",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/Ejerc-03 Ejercicio IVA (Datos).xlsx"
+        },
+        {
+          "archivo": "Ejerc-04 Ejercicio IVA (Datos).xlsx",
+          "ra": "RA2",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/Ejerc-04 Ejercicio IVA (Datos).xlsx"
+        },
+        {
+          "archivo": "Caso 02 Maestranza Bio Bio Ltda IVA y TD.pdf",
+          "ra": "RA2",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/Caso 02 Maestranza Bio Bio Ltda IVA y TD.pdf"
+        },
+        {
+          "archivo": "apunte_13.pdf",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/apunte_13.pdf"
+        },
+        {
+          "archivo": "apunte_14.pdf",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/apunte_14.pdf"
+        },
+        {
+          "archivo": "apunte_15.pdf",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/apunte_15.pdf"
+        },
+        {
+          "archivo": "apunte_16.pdf",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/apunte_16.pdf"
+        },
+        {
+          "archivo": "apunte_17.pdf",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/apunte_17.pdf"
+        },
+        {
+          "archivo": "apunte_18.pdf",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/apunte_18.pdf"
+        },
+        {
+          "archivo": "apunte_19.pdf",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/apunte_19.pdf"
+        },
+        {
+          "archivo": "apunte_20.pdf",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "Actividad : Evaluación N°1",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056",
+          "ruta_repo": "apuntes_moodle/apunte_20.pdf"
+        }
       ]
     },
     "[2026-2SEM] Electivo Formación Disciplinar: Marketing Digital": {
@@ -48,23 +235,30 @@
       "nuevos": 0,
       "actualizados": 0,
       "sin_cambios": 0,
-      "archivos": []
+      "resumen_ra": {},
+      "archivos": [],
+      "archivos_detalle": []
     },
     "DESARROLLO-Y-GESTION-TERRITORIAL-2026": {
       "curso": "[2026-2SEM] Desarrollo y Gestión Territorial",
       "total_detectados": 38,
-      "nuevos": 0,
+      "nuevos": 5,
       "actualizados": 0,
-      "sin_cambios": 38,
+      "sin_cambios": 33,
+      "resumen_ra": {
+        "RA1": 20,
+        "RA2": 17,
+        "General": 1
+      },
       "archivos": [
         "Liceos.xlsx",
         "La_teoria_de_la_localizacion.pdf",
         "00 Datos Base.xlsx",
-        "LIRA TÃ©cnicas de anÃ¡lisis regional MANUAL59.pdf",
-        "01 Desarrollo y Crecimiento EconÃ³mico.pdf",
-        "02 TÃ©cnicas de AnÃ¡lisis.pdf",
+        "LIRA Técnicas de análisis regional MANUAL59.pdf",
+        "01 Desarrollo y Crecimiento Económico.pdf",
+        "02 Técnicas de Análisis.pdf",
         "2021 Mancilla Soza Ferrada EDU 1872-8563-1-PB.pdf",
-        "02 SILVA 2005 Desarrollo econÃ³mico local y competitividad territorial.pdf",
+        "02 SILVA 2005 Desarrollo económico local y competitividad territorial.pdf",
         "LECTURA TEORIA DE CRECIMIENTO TESIS DOCTORAL pena.pdf",
         "A smith.pdf",
         "04 SPL.pdf",
@@ -85,7 +279,7 @@
         "Ejemplo REAT 2026.rmd",
         "Ejemplo 1 TE.xlsx",
         "Unidad 3. Disparidades y Convergencia V1.pdf",
-        "Unidad 3. ConcentraciÃ³n.pdf",
+        "Unidad 3. Concentración.pdf",
         "CEPAL CADENAS DE VALOR S1601085_es.pdf",
         "Unidad 5. Redes y Cadena de Valor.dcx.pdf",
         "Unidad 4 Cadenas de Valor.pdf",
@@ -95,55 +289,637 @@
         "20261124 CRITIC corregido UV.rmd",
         "ACTIVIDAD INDICES DE DESARROLLO.pdf",
         "Autoresas.pdf"
+      ],
+      "archivos_detalle": [
+        {
+          "archivo": "Liceos.xlsx",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "II. Espacio geográfico y economía.",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23015",
+          "ruta_repo": "apuntes_moodle/Liceos.xlsx"
+        },
+        {
+          "archivo": "La_teoria_de_la_localizacion.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "II. Espacio geográfico y economía.",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23015",
+          "ruta_repo": "apuntes_moodle/La_teoria_de_la_localizacion.pdf"
+        },
+        {
+          "archivo": "00 Datos Base.xlsx",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "I. Crecimiento económico de los territorios.",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23016",
+          "ruta_repo": "apuntes_moodle/00 Datos Base.xlsx"
+        },
+        {
+          "archivo": "LIRA Técnicas de análisis regional MANUAL59.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "I. Crecimiento económico de los territorios.",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23016",
+          "ruta_repo": "apuntes_moodle/LIRA Técnicas de análisis regional MANUAL59.pdf"
+        },
+        {
+          "archivo": "01 Desarrollo y Crecimiento Económico.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "I. Crecimiento económico de los territorios.",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23016",
+          "ruta_repo": "apuntes_moodle/01 Desarrollo y Crecimiento Económico.pdf"
+        },
+        {
+          "archivo": "02 Técnicas de Análisis.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "I. Crecimiento económico de los territorios.",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23016",
+          "ruta_repo": "apuntes_moodle/02 Técnicas de Análisis.pdf"
+        },
+        {
+          "archivo": "2021 Mancilla Soza Ferrada EDU 1872-8563-1-PB.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "I. Crecimiento económico de los territorios.",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23016",
+          "ruta_repo": "apuntes_moodle/2021 Mancilla Soza Ferrada EDU 1872-8563-1-PB.pdf"
+        },
+        {
+          "archivo": "02 SILVA 2005 Desarrollo económico local y competitividad territorial.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "I. Crecimiento económico de los territorios.",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23016",
+          "ruta_repo": "apuntes_moodle/02 SILVA 2005 Desarrollo económico local y competitividad territorial.pdf"
+        },
+        {
+          "archivo": "LECTURA TEORIA DE CRECIMIENTO TESIS DOCTORAL pena.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "I. Crecimiento económico de los territorios.",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23016",
+          "ruta_repo": "apuntes_moodle/LECTURA TEORIA DE CRECIMIENTO TESIS DOCTORAL pena.pdf"
+        },
+        {
+          "archivo": "A smith.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "I. Crecimiento económico de los territorios.",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23016",
+          "ruta_repo": "apuntes_moodle/A smith.pdf"
+        },
+        {
+          "archivo": "04 SPL.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "IV Sistemas productivos Locales y Cadenas de Valor",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23018",
+          "ruta_repo": "apuntes_moodle/04 SPL.pdf"
+        },
+        {
+          "archivo": "INSTRUCCIONES UCINET.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "IV Sistemas productivos Locales y Cadenas de Valor",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23018",
+          "ruta_repo": "apuntes_moodle/INSTRUCCIONES UCINET.pdf"
+        },
+        {
+          "archivo": "Datos.xlsx",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "IV Sistemas productivos Locales y Cadenas de Valor",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23018",
+          "ruta_repo": "apuntes_moodle/Datos.xlsx"
+        },
+        {
+          "archivo": "UCINET.v6.232-SHOCK.zip",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "IV Sistemas productivos Locales y Cadenas de Valor",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23018",
+          "ruta_repo": "apuntes_moodle/UCINET.v6.232-SHOCK.zip"
+        },
+        {
+          "archivo": "20210827 MIPE y Ecosistema en Los Lagos.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "IV Sistemas productivos Locales y Cadenas de Valor",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23018",
+          "ruta_repo": "apuntes_moodle/20210827 MIPE y Ecosistema en Los Lagos.pdf"
+        },
+        {
+          "archivo": "DINI 2010. Competitividad_redes_empresas_y_cooperacion_empresarial.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "IV Sistemas productivos Locales y Cadenas de Valor",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23018",
+          "ruta_repo": "apuntes_moodle/DINI 2010. Competitividad_redes_empresas_y_cooperacion_empresarial.pdf"
+        },
+        {
+          "archivo": "06 OT 2024.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "V Ordenamiento Territorial",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=36816",
+          "ruta_repo": "apuntes_moodle/06 OT 2024.pdf"
+        },
+        {
+          "archivo": "Ejemplo Matriz Rondinelli OT.xlsx",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "V Ordenamiento Territorial",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=36816",
+          "ruta_repo": "apuntes_moodle/Ejemplo Matriz Rondinelli OT.xlsx"
+        },
+        {
+          "archivo": "SUBDERE articles-83896_recurso_1_1.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "V Ordenamiento Territorial",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=36816",
+          "ruta_repo": "apuntes_moodle/SUBDERE articles-83896_recurso_1_1.pdf"
+        },
+        {
+          "archivo": "PIB REGIONAL.xlsx",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "I. Crecimiento económico de los territorios.",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23016",
+          "ruta_repo": "apuntes_moodle/PIB REGIONAL.xlsx"
+        },
+        {
+          "archivo": "POBLACION.xlsx",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "I. Crecimiento económico de los territorios.",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23016",
+          "ruta_repo": "apuntes_moodle/POBLACION.xlsx"
+        },
+        {
+          "archivo": "Unidad Actividad_mapa.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "II. Espacio geográfico y economía.",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23015",
+          "ruta_repo": "apuntes_moodle/Unidad Actividad_mapa.pdf"
+        },
+        {
+          "archivo": "CLASE Ejemplos_Lorenz_Gini_Theil_Convergencia.xlsx",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "III. Disparidades territoriales, Convergencia",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23017",
+          "ruta_repo": "apuntes_moodle/CLASE Ejemplos_Lorenz_Gini_Theil_Convergencia.xlsx"
+        },
+        {
+          "archivo": "Figueroa_et_al 2003.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "III. Disparidades territoriales, Convergencia",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23017",
+          "ruta_repo": "apuntes_moodle/Figueroa_et_al 2003.pdf"
+        },
+        {
+          "archivo": "Riuelme et al 11 paginas.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "III. Disparidades territoriales, Convergencia",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23017",
+          "ruta_repo": "apuntes_moodle/Riuelme et al 11 paginas.pdf"
+        },
+        {
+          "archivo": "Ejemplo REAT 2026.rmd",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "III. Disparidades territoriales, Convergencia",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23017",
+          "ruta_repo": "apuntes_moodle/Ejemplo REAT 2026.rmd"
+        },
+        {
+          "archivo": "Ejemplo 1 TE.xlsx",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "III. Disparidades territoriales, Convergencia",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23017",
+          "ruta_repo": "apuntes_moodle/Ejemplo 1 TE.xlsx"
+        },
+        {
+          "archivo": "Unidad 3. Disparidades y Convergencia V1.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "III. Disparidades territoriales, Convergencia",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23017",
+          "ruta_repo": "apuntes_moodle/Unidad 3. Disparidades y Convergencia V1.pdf"
+        },
+        {
+          "archivo": "Unidad 3. Concentración.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "III. Disparidades territoriales, Convergencia",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23017",
+          "ruta_repo": "apuntes_moodle/Unidad 3. Concentración.pdf"
+        },
+        {
+          "archivo": "CEPAL CADENAS DE VALOR S1601085_es.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "IV Sistemas productivos Locales y Cadenas de Valor",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23018",
+          "ruta_repo": "apuntes_moodle/CEPAL CADENAS DE VALOR S1601085_es.pdf"
+        },
+        {
+          "archivo": "Unidad 5. Redes y Cadena de Valor.dcx.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "IV Sistemas productivos Locales y Cadenas de Valor",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23018",
+          "ruta_repo": "apuntes_moodle/Unidad 5. Redes y Cadena de Valor.dcx.pdf"
+        },
+        {
+          "archivo": "Unidad 4 Cadenas de Valor.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "IV Sistemas productivos Locales y Cadenas de Valor",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23018",
+          "ruta_repo": "apuntes_moodle/Unidad 4 Cadenas de Valor.pdf"
+        },
+        {
+          "archivo": "Unidad 5. Ordenamiento Territorial.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "V Ordenamiento Territorial",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=36816",
+          "ruta_repo": "apuntes_moodle/Unidad 5. Ordenamiento Territorial.pdf"
+        },
+        {
+          "archivo": "Unidad 6 Ponderar indice de desarrollo.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "VI. Indicadores de Desarrollo",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42893",
+          "ruta_repo": "apuntes_moodle/Unidad 6 Ponderar indice de desarrollo.pdf"
+        },
+        {
+          "archivo": "01 Caso_CRITIC_ejemplo_UV.xlsx",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "VI. Indicadores de Desarrollo",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42893",
+          "ruta_repo": "apuntes_moodle/01 Caso_CRITIC_ejemplo_UV.xlsx"
+        },
+        {
+          "archivo": "20261124 CRITIC corregido UV.rmd",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "VI. Indicadores de Desarrollo",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42893",
+          "ruta_repo": "apuntes_moodle/20261124 CRITIC corregido UV.rmd"
+        },
+        {
+          "archivo": "ACTIVIDAD INDICES DE DESARROLLO.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "VI. Indicadores de Desarrollo",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42893",
+          "ruta_repo": "apuntes_moodle/ACTIVIDAD INDICES DE DESARROLLO.pdf"
+        },
+        {
+          "archivo": "Autoresas.pdf",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "II. Espacio geográfico y economía.",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23015",
+          "ruta_repo": "apuntes_moodle/Autoresas.pdf"
+        }
       ]
     },
     "FINANZAS-AVANZADAS-2026": {
       "curso": "[2026-2SEM] Finanzas Avanzadas",
       "total_detectados": 25,
-      "nuevos": 1,
+      "nuevos": 16,
       "actualizados": 0,
-      "sin_cambios": 24,
+      "sin_cambios": 9,
+      "resumen_ra": {
+        "General": 5,
+        "RA1": 10,
+        "RA2": 5,
+        "RA3": 5
+      },
       "archivos": [
-        "GuÃ­a de aprendizaje - Finanzas Avanzadas.pdf",
+        "Guía de aprendizaje - Finanzas Avanzadas.pdf",
         "Programa - Finanzas Avanzadas.pdf",
-        "BibliografÃ­a - Gitman.pdf",
-        "BibliografÃ­a - Brealey.pdf",
-        "BibliografÃ­a - Ross.pdf",
+        "Bibliografía - Gitman.pdf",
+        "Bibliografía - Brealey.pdf",
+        "Bibliografía - Ross.pdf",
         "1. Finanzas Avanzadas - S1 - Intro a las Finanzas.pdf",
-        "GuÃ­a introductoria - Finanzas.pdf",
-        "RelaciÃ³n riesgo rentabilidad.pdf",
+        "Guía introductoria - Finanzas.pdf",
+        "Relación riesgo rentabilidad.pdf",
         "Ejercicio frontera eficiente.xlsx",
-        "GuÃ­a de ejercicios 2 - CPA.pdf",
+        "Guía de ejercicios 2 - CPA.pdf",
         "Taller Frontera Eficiente Ing Comercial.xlsx",
         "Instrucciones taller frontera eficiente.pdf",
         "Mercado financiero.pdf",
-        "TeorÃ­a de mercado de capitales.pdf",
-        "Consumo - InversiÃ³n.pdf",
-        "RA 2 - InversiÃ³n en Activos Reales.pdf",
-        "GuÃ­a Finanzas Avanzadas Ing. Comercial.pdf",
-        "Ejercicio prÃ¡ctico - Flujo de caja.pdf",
-        "GuÃ­a de anÃ¡lisis repaso producto - Finanzas Avanzadas.pdf",
+        "Teoría de mercado de capitales.pdf",
+        "Consumo - Inversión.pdf",
+        "RA 2 - Inversión en Activos Reales.pdf",
+        "Guía Finanzas Avanzadas Ing. Comercial.pdf",
+        "Ejercicio práctico - Flujo de caja.pdf",
+        "Guía de análisis repaso producto - Finanzas Avanzadas.pdf",
         "Inversiones en activos reales - Incertidumbre.pdf",
         "Formulario RA 3 - Finanzas - Estructura de Capital.pdf",
-        "GuÃ­a de estudio - RA 3.pdf",
+        "Guía de estudio - RA 3.pdf",
         "Ejercicio estructura de capital - Empresa ProRunner.pdf",
-        "Ejercicios de valoraciÃ³n - RA 3.pdf",
-        "PolÃ­tica de Dividendos.pdf"
+        "Ejercicios de valoración - RA 3.pdf",
+        "Política de Dividendos.pdf"
+      ],
+      "archivos_detalle": [
+        {
+          "archivo": "Guía de aprendizaje - Finanzas Avanzadas.pdf",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "Curso",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069",
+          "ruta_repo": "apuntes_moodle/Guía de aprendizaje - Finanzas Avanzadas.pdf"
+        },
+        {
+          "archivo": "Programa - Finanzas Avanzadas.pdf",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "Curso",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069",
+          "ruta_repo": "apuntes_moodle/Programa - Finanzas Avanzadas.pdf"
+        },
+        {
+          "archivo": "Bibliografía - Gitman.pdf",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "Curso",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069",
+          "ruta_repo": "apuntes_moodle/Bibliografía - Gitman.pdf"
+        },
+        {
+          "archivo": "Bibliografía - Brealey.pdf",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "Curso",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069",
+          "ruta_repo": "apuntes_moodle/Bibliografía - Brealey.pdf"
+        },
+        {
+          "archivo": "Bibliografía - Ross.pdf",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "Curso",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069",
+          "ruta_repo": "apuntes_moodle/Bibliografía - Ross.pdf"
+        },
+        {
+          "archivo": "1. Finanzas Avanzadas - S1 - Intro a las Finanzas.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Curso",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069",
+          "ruta_repo": "apuntes_moodle/1. Finanzas Avanzadas - S1 - Intro a las Finanzas.pdf"
+        },
+        {
+          "archivo": "Guía introductoria - Finanzas.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Curso",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069",
+          "ruta_repo": "apuntes_moodle/Guía introductoria - Finanzas.pdf"
+        },
+        {
+          "archivo": "Relación riesgo rentabilidad.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Curso",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069",
+          "ruta_repo": "apuntes_moodle/Relación riesgo rentabilidad.pdf"
+        },
+        {
+          "archivo": "Ejercicio frontera eficiente.xlsx",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Curso",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069",
+          "ruta_repo": "apuntes_moodle/Ejercicio frontera eficiente.xlsx"
+        },
+        {
+          "archivo": "Guía de ejercicios 2 - CPA.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Curso",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069",
+          "ruta_repo": "apuntes_moodle/Guía de ejercicios 2 - CPA.pdf"
+        },
+        {
+          "archivo": "Taller Frontera Eficiente Ing Comercial.xlsx",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Curso",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069",
+          "ruta_repo": "apuntes_moodle/Taller Frontera Eficiente Ing Comercial.xlsx"
+        },
+        {
+          "archivo": "Instrucciones taller frontera eficiente.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Curso",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069",
+          "ruta_repo": "apuntes_moodle/Instrucciones taller frontera eficiente.pdf"
+        },
+        {
+          "archivo": "Mercado financiero.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Curso",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069",
+          "ruta_repo": "apuntes_moodle/Mercado financiero.pdf"
+        },
+        {
+          "archivo": "Teoría de mercado de capitales.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Curso",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069",
+          "ruta_repo": "apuntes_moodle/Teoría de mercado de capitales.pdf"
+        },
+        {
+          "archivo": "Consumo - Inversión.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "Curso",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069",
+          "ruta_repo": "apuntes_moodle/Consumo - Inversión.pdf"
+        },
+        {
+          "archivo": "RA 2 - Inversión en Activos Reales.pdf",
+          "ra": "RA2",
+          "ra_motivo": "archivo_explicito",
+          "modulo": "Tema 2",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=2#tabs-tree-start",
+          "ruta_repo": "apuntes_moodle/RA 2 - Inversión en Activos Reales.pdf"
+        },
+        {
+          "archivo": "Guía Finanzas Avanzadas Ing. Comercial.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "Tema 2",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=2#tabs-tree-start",
+          "ruta_repo": "apuntes_moodle/Guía Finanzas Avanzadas Ing. Comercial.pdf"
+        },
+        {
+          "archivo": "Ejercicio práctico - Flujo de caja.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "Tema 2",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=2#tabs-tree-start",
+          "ruta_repo": "apuntes_moodle/Ejercicio práctico - Flujo de caja.pdf"
+        },
+        {
+          "archivo": "Guía de análisis repaso producto - Finanzas Avanzadas.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "Tema 2",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=2#tabs-tree-start",
+          "ruta_repo": "apuntes_moodle/Guía de análisis repaso producto - Finanzas Avanzadas.pdf"
+        },
+        {
+          "archivo": "Inversiones en activos reales - Incertidumbre.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "Tema 2",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=2#tabs-tree-start",
+          "ruta_repo": "apuntes_moodle/Inversiones en activos reales - Incertidumbre.pdf"
+        },
+        {
+          "archivo": "Formulario RA 3 - Finanzas - Estructura de Capital.pdf",
+          "ra": "RA3",
+          "ra_motivo": "archivo_explicito",
+          "modulo": "Tema 3",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=3#tabs-tree-start",
+          "ruta_repo": "apuntes_moodle/Formulario RA 3 - Finanzas - Estructura de Capital.pdf"
+        },
+        {
+          "archivo": "Guía de estudio - RA 3.pdf",
+          "ra": "RA3",
+          "ra_motivo": "archivo_explicito",
+          "modulo": "Tema 3",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=3#tabs-tree-start",
+          "ruta_repo": "apuntes_moodle/Guía de estudio - RA 3.pdf"
+        },
+        {
+          "archivo": "Ejercicio estructura de capital - Empresa ProRunner.pdf",
+          "ra": "RA3",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "Tema 3",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=3#tabs-tree-start",
+          "ruta_repo": "apuntes_moodle/Ejercicio estructura de capital - Empresa ProRunner.pdf"
+        },
+        {
+          "archivo": "Ejercicios de valoración - RA 3.pdf",
+          "ra": "RA3",
+          "ra_motivo": "archivo_explicito",
+          "modulo": "Tema 3",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=3#tabs-tree-start",
+          "ruta_repo": "apuntes_moodle/Ejercicios de valoración - RA 3.pdf"
+        },
+        {
+          "archivo": "Política de Dividendos.pdf",
+          "ra": "RA3",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "Tema 3",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=3#tabs-tree-start",
+          "ruta_repo": "apuntes_moodle/Política de Dividendos.pdf"
+        }
       ]
     },
     "PROYECTOS-2026": {
       "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
       "total_detectados": 36,
-      "nuevos": 1,
+      "nuevos": 6,
       "actualizados": 0,
-      "sin_cambios": 35,
+      "sin_cambios": 30,
+      "resumen_ra": {
+        "RA1": 20,
+        "General": 11,
+        "RA2": 5
+      },
       "archivos": [
         "Clase1 (18 ago).pdf",
         "Clase2.pdf",
         "Clase3.pdf",
         "Cepal, Ortegon , et al, 2005.pdf",
-        "Texto Fontaine_EvaluaciÃ³n_Social_de_Proyectos.pdf",
-        "EvaluaciÃ³n Integrada de Proyectos.pdf",
+        "Texto Fontaine_Evaluación_Social_de_Proyectos.pdf",
+        "Evaluación Integrada de Proyectos.pdf",
         "METODOLOGIA-GENERAL-2025.pdf",
         "Precios-Sociales-2026.pdf",
         "Metodologia_GIRS_vf.pdf",
@@ -153,7 +929,7 @@
         "doc00928920260916113419.pdf",
         "Ejercicio arbol de problemas y objetivos.pdf",
         "MARCO LOGICO.pdf",
-        "PresentaciÃ³n_2.pdf",
+        "Presentación_2.pdf",
         "Ideas de proyectos con comentarios.rar",
         "Proceso2 RA1.pdf",
         "notas producto RA1.pdf",
@@ -167,13 +943,339 @@
         "Clase EA 3.pdf",
         "Clase EA 4.pdf",
         "Clase EA 5.pdf",
-        "EvaluaciÃ³n Social Mangueras rev.docx",
+        "Evaluación Social Mangueras rev.docx",
         "Proyecto textil - REV.docx",
-        "Informe ValorizaciÃ³n Cascara de Huevo Rev.docx",
-        "Vargas,MuÃ±oz,Jofre, REV.docx",
+        "Informe Valorización Cascara de Huevo Rev.docx",
+        "Vargas,Muñoz,Jofre, REV.docx",
         "INFORME PROYECTO PAPEL CIRCULAR REV.docx",
         "Proyecto Aceite.docx",
         "Pauta para el proyecto (1).pdf"
+      ],
+      "archivos_detalle": [
+        {
+          "archivo": "Clase1 (18 ago).pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "INTRODUCCIÓN",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23005",
+          "ruta_repo": "apuntes_moodle/Clase1 (18 ago).pdf"
+        },
+        {
+          "archivo": "Clase2.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "INTRODUCCIÓN",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23005",
+          "ruta_repo": "apuntes_moodle/Clase2.pdf"
+        },
+        {
+          "archivo": "Clase3.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "SISTEMA NACIONAL DE INVERSIONES",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23006",
+          "ruta_repo": "apuntes_moodle/Clase3.pdf"
+        },
+        {
+          "archivo": "Cepal, Ortegon , et al, 2005.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "LITERATURA",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+          "ruta_repo": "apuntes_moodle/Cepal, Ortegon , et al, 2005.pdf"
+        },
+        {
+          "archivo": "Texto Fontaine_Evaluación_Social_de_Proyectos.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "LITERATURA",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+          "ruta_repo": "apuntes_moodle/Texto Fontaine_Evaluación_Social_de_Proyectos.pdf"
+        },
+        {
+          "archivo": "Evaluación Integrada de Proyectos.pdf",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "INTRODUCCIÓN",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23005",
+          "ruta_repo": "apuntes_moodle/Evaluación Integrada de Proyectos.pdf"
+        },
+        {
+          "archivo": "METODOLOGIA-GENERAL-2025.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "TRABAJO",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42319",
+          "ruta_repo": "apuntes_moodle/METODOLOGIA-GENERAL-2025.pdf"
+        },
+        {
+          "archivo": "Precios-Sociales-2026.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "LITERATURA",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+          "ruta_repo": "apuntes_moodle/Precios-Sociales-2026.pdf"
+        },
+        {
+          "archivo": "Metodologia_GIRS_vf.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "TRABAJO",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42319",
+          "ruta_repo": "apuntes_moodle/Metodologia_GIRS_vf.pdf"
+        },
+        {
+          "archivo": "RIS_Residuos-solidos-domic-y-asimil_2026.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "TRABAJO",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42319",
+          "ruta_repo": "apuntes_moodle/RIS_Residuos-solidos-domic-y-asimil_2026.pdf"
+        },
+        {
+          "archivo": "Trabajo 1.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "TRABAJO",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42319",
+          "ruta_repo": "apuntes_moodle/Trabajo 1.pdf"
+        },
+        {
+          "archivo": "Notas.pdf",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "NOTAS",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42493",
+          "ruta_repo": "apuntes_moodle/Notas.pdf"
+        },
+        {
+          "archivo": "doc00928920260916113419.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "NOTAS",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42493",
+          "ruta_repo": "apuntes_moodle/doc00928920260916113419.pdf"
+        },
+        {
+          "archivo": "Ejercicio arbol de problemas y objetivos.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "SISTEMA NACIONAL DE INVERSIONES",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23006",
+          "ruta_repo": "apuntes_moodle/Ejercicio arbol de problemas y objetivos.pdf"
+        },
+        {
+          "archivo": "MARCO LOGICO.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "SISTEMA NACIONAL DE INVERSIONES",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23006",
+          "ruta_repo": "apuntes_moodle/MARCO LOGICO.pdf"
+        },
+        {
+          "archivo": "Presentación_2.pdf",
+          "ra": "RA1",
+          "ra_motivo": "keyword_tema",
+          "modulo": "SISTEMA NACIONAL DE INVERSIONES",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23006",
+          "ruta_repo": "apuntes_moodle/Presentación_2.pdf"
+        },
+        {
+          "archivo": "Ideas de proyectos con comentarios.rar",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "TRABAJO",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42319",
+          "ruta_repo": "apuntes_moodle/Ideas de proyectos con comentarios.rar"
+        },
+        {
+          "archivo": "Proceso2 RA1.pdf",
+          "ra": "RA1",
+          "ra_motivo": "archivo_explicito",
+          "modulo": "NOTAS",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42493",
+          "ruta_repo": "apuntes_moodle/Proceso2 RA1.pdf"
+        },
+        {
+          "archivo": "notas producto RA1.pdf",
+          "ra": "RA1",
+          "ra_motivo": "archivo_explicito",
+          "modulo": "NOTAS",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42493",
+          "ruta_repo": "apuntes_moodle/notas producto RA1.pdf"
+        },
+        {
+          "archivo": "Pauta para el proyecto.pdf",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "LITERATURA",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+          "ruta_repo": "apuntes_moodle/Pauta para el proyecto.pdf"
+        },
+        {
+          "archivo": "Clase EA 1.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23008",
+          "ruta_repo": "apuntes_moodle/Clase EA 1.pdf"
+        },
+        {
+          "archivo": "Clse 16 nov.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23008",
+          "ruta_repo": "apuntes_moodle/Clse 16 nov.pdf"
+        },
+        {
+          "archivo": "Clase 1 E Social.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "EVALUACIÓN SOCIAL DE PROYECTOS",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23007",
+          "ruta_repo": "apuntes_moodle/Clase 1 E Social.pdf"
+        },
+        {
+          "archivo": "Clase 2-4 E Social.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "EVALUACIÓN SOCIAL DE PROYECTOS",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23007",
+          "ruta_repo": "apuntes_moodle/Clase 2-4 E Social.pdf"
+        },
+        {
+          "archivo": "Clase 2 E Social.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "EVALUACIÓN SOCIAL DE PROYECTOS",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23007",
+          "ruta_repo": "apuntes_moodle/Clase 2 E Social.pdf"
+        },
+        {
+          "archivo": "Clase 3 E Social.pdf",
+          "ra": "RA1",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "EVALUACIÓN SOCIAL DE PROYECTOS",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23007",
+          "ruta_repo": "apuntes_moodle/Clase 3 E Social.pdf"
+        },
+        {
+          "archivo": "Clase EA 3.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23008",
+          "ruta_repo": "apuntes_moodle/Clase EA 3.pdf"
+        },
+        {
+          "archivo": "Clase EA 4.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23008",
+          "ruta_repo": "apuntes_moodle/Clase EA 4.pdf"
+        },
+        {
+          "archivo": "Clase EA 5.pdf",
+          "ra": "RA2",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23008",
+          "ruta_repo": "apuntes_moodle/Clase EA 5.pdf"
+        },
+        {
+          "archivo": "Evaluación Social Mangueras rev.docx",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "Trabajos con comentarios",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+          "ruta_repo": "apuntes_moodle/Evaluación Social Mangueras rev.docx"
+        },
+        {
+          "archivo": "Proyecto textil - REV.docx",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "Trabajos con comentarios",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+          "ruta_repo": "apuntes_moodle/Proyecto textil - REV.docx"
+        },
+        {
+          "archivo": "Informe Valorización Cascara de Huevo Rev.docx",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "Trabajos con comentarios",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+          "ruta_repo": "apuntes_moodle/Informe Valorización Cascara de Huevo Rev.docx"
+        },
+        {
+          "archivo": "Vargas,Muñoz,Jofre, REV.docx",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "Trabajos con comentarios",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+          "ruta_repo": "apuntes_moodle/Vargas,Muñoz,Jofre, REV.docx"
+        },
+        {
+          "archivo": "INFORME PROYECTO PAPEL CIRCULAR REV.docx",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "Trabajos con comentarios",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+          "ruta_repo": "apuntes_moodle/INFORME PROYECTO PAPEL CIRCULAR REV.docx"
+        },
+        {
+          "archivo": "Proyecto Aceite.docx",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "Trabajos con comentarios",
+          "ubicacion": "Pestaña del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+          "ruta_repo": "apuntes_moodle/Proyecto Aceite.docx"
+        },
+        {
+          "archivo": "Pauta para el proyecto (1).pdf",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "LITERATURA",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+          "ruta_repo": "apuntes_moodle/Pauta para el proyecto (1).pdf"
+        }
       ]
     },
     "[2026]A1: Introducción al Deporte Paralímpico": {
@@ -182,38 +1284,421 @@
       "nuevos": 0,
       "actualizados": 0,
       "sin_cambios": 0,
+      "resumen_ra": {
+        "General": 4
+      },
       "archivos": [
         "Entrevista para deportista.pdf",
         "Taller_II_Deporte_Paralimpico.pdf",
         "registro_asistencia.xlsx",
-        "IntroduccioÌn al deporte paraliÌmpico.pdf"
+        "Introducción al deporte paralímpico.pdf"
+      ],
+      "archivos_detalle": [
+        {
+          "archivo": "Entrevista para deportista.pdf",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "Curse",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=6793",
+          "ruta_repo": "apuntes_moodle/Entrevista para deportista.pdf"
+        },
+        {
+          "archivo": "Taller_II_Deporte_Paralimpico.pdf",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "Curse",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=6793",
+          "ruta_repo": "apuntes_moodle/Taller_II_Deporte_Paralimpico.pdf"
+        },
+        {
+          "archivo": "registro_asistencia.xlsx",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "Curse",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=6793",
+          "ruta_repo": "apuntes_moodle/registro_asistencia.xlsx"
+        },
+        {
+          "archivo": "Introducción al deporte paralímpico.pdf",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "Curse",
+          "ubicacion": "Sección del curso",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=6793",
+          "ruta_repo": "apuntes_moodle/Introducción al deporte paralímpico.pdf"
+        }
       ]
     }
   },
   "novedades": [
-    "[NUEVO] FINANZAS-AVANZADAS-2026/apuntes_moodle/PolÃ­tica de Dividendos.pdf",
-    "[NUEVO] PROYECTOS-2026/apuntes_moodle/Pauta para el proyecto (1).pdf"
+    "[NUEVO] [RA2] GESTION-TRIBUTARIA-2026/apuntes_moodle/Clase 0 Check List Controles Evasión IVA.pdf",
+    "[NUEVO] [RA1] DESARROLLO-Y-GESTION-TERRITORIAL-2026/apuntes_moodle/LIRA Técnicas de análisis regional MANUAL59.pdf",
+    "[NUEVO] [RA1] DESARROLLO-Y-GESTION-TERRITORIAL-2026/apuntes_moodle/01 Desarrollo y Crecimiento Económico.pdf",
+    "[NUEVO] [RA1] DESARROLLO-Y-GESTION-TERRITORIAL-2026/apuntes_moodle/02 Técnicas de Análisis.pdf",
+    "[NUEVO] [RA1] DESARROLLO-Y-GESTION-TERRITORIAL-2026/apuntes_moodle/02 SILVA 2005 Desarrollo económico local y competitividad territorial.pdf",
+    "[NUEVO] [RA1] DESARROLLO-Y-GESTION-TERRITORIAL-2026/apuntes_moodle/Unidad 3. Concentración.pdf",
+    "[NUEVO] [General] FINANZAS-AVANZADAS-2026/apuntes_moodle/Guía de aprendizaje - Finanzas Avanzadas.pdf",
+    "[NUEVO] [General] FINANZAS-AVANZADAS-2026/apuntes_moodle/Bibliografía - Gitman.pdf",
+    "[NUEVO] [General] FINANZAS-AVANZADAS-2026/apuntes_moodle/Bibliografía - Brealey.pdf",
+    "[NUEVO] [General] FINANZAS-AVANZADAS-2026/apuntes_moodle/Bibliografía - Ross.pdf",
+    "[NUEVO] [RA1] FINANZAS-AVANZADAS-2026/apuntes_moodle/Guía introductoria - Finanzas.pdf",
+    "[NUEVO] [RA1] FINANZAS-AVANZADAS-2026/apuntes_moodle/Relación riesgo rentabilidad.pdf",
+    "[NUEVO] [RA1] FINANZAS-AVANZADAS-2026/apuntes_moodle/Guía de ejercicios 2 - CPA.pdf",
+    "[NUEVO] [RA1] FINANZAS-AVANZADAS-2026/apuntes_moodle/Teoría de mercado de capitales.pdf",
+    "[NUEVO] [RA1] FINANZAS-AVANZADAS-2026/apuntes_moodle/Consumo - Inversión.pdf",
+    "[NUEVO] [RA2] FINANZAS-AVANZADAS-2026/apuntes_moodle/RA 2 - Inversión en Activos Reales.pdf",
+    "[NUEVO] [RA2] FINANZAS-AVANZADAS-2026/apuntes_moodle/Guía Finanzas Avanzadas Ing. Comercial.pdf",
+    "[NUEVO] [RA2] FINANZAS-AVANZADAS-2026/apuntes_moodle/Ejercicio práctico - Flujo de caja.pdf",
+    "[NUEVO] [RA2] FINANZAS-AVANZADAS-2026/apuntes_moodle/Guía de análisis repaso producto - Finanzas Avanzadas.pdf",
+    "[NUEVO] [RA3] FINANZAS-AVANZADAS-2026/apuntes_moodle/Guía de estudio - RA 3.pdf",
+    "[NUEVO] [RA3] FINANZAS-AVANZADAS-2026/apuntes_moodle/Ejercicios de valoración - RA 3.pdf",
+    "[NUEVO] [RA3] FINANZAS-AVANZADAS-2026/apuntes_moodle/Política de Dividendos.pdf",
+    "[NUEVO] [RA1] PROYECTOS-2026/apuntes_moodle/Texto Fontaine_Evaluación_Social_de_Proyectos.pdf",
+    "[NUEVO] [General] PROYECTOS-2026/apuntes_moodle/Evaluación Integrada de Proyectos.pdf",
+    "[NUEVO] [RA1] PROYECTOS-2026/apuntes_moodle/Presentación_2.pdf",
+    "[NUEVO] [General] PROYECTOS-2026/apuntes_moodle/Evaluación Social Mangueras rev.docx",
+    "[NUEVO] [General] PROYECTOS-2026/apuntes_moodle/Informe Valorización Cascara de Huevo Rev.docx",
+    "[NUEVO] [General] PROYECTOS-2026/apuntes_moodle/Vargas,Muñoz,Jofre, REV.docx"
   ],
   "novedades_detalle": [
     {
       "etiqueta": "[NUEVO]",
+      "ra": "RA2",
+      "ra_motivo": "keyword_tema",
+      "repo": "GESTION-TRIBUTARIA-2026",
+      "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
+      "modulo": "Actividad : Evaluación N°1",
+      "ubicacion": "Sección del curso",
+      "archivo": "Clase 0 Check List Controles Evasión IVA.pdf",
+      "ruta_repo": "apuntes_moodle/Clase 0 Check List Controles Evasión IVA.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA1",
+      "ra_motivo": "modulo_moodle",
+      "repo": "DESARROLLO-Y-GESTION-TERRITORIAL-2026",
+      "curso": "[2026-2SEM] Desarrollo y Gestión Territorial",
+      "modulo": "I. Crecimiento económico de los territorios.",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "LIRA Técnicas de análisis regional MANUAL59.pdf",
+      "ruta_repo": "apuntes_moodle/LIRA Técnicas de análisis regional MANUAL59.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23016"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA1",
+      "ra_motivo": "modulo_moodle",
+      "repo": "DESARROLLO-Y-GESTION-TERRITORIAL-2026",
+      "curso": "[2026-2SEM] Desarrollo y Gestión Territorial",
+      "modulo": "I. Crecimiento económico de los territorios.",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "01 Desarrollo y Crecimiento Económico.pdf",
+      "ruta_repo": "apuntes_moodle/01 Desarrollo y Crecimiento Económico.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23016"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA1",
+      "ra_motivo": "modulo_moodle",
+      "repo": "DESARROLLO-Y-GESTION-TERRITORIAL-2026",
+      "curso": "[2026-2SEM] Desarrollo y Gestión Territorial",
+      "modulo": "I. Crecimiento económico de los territorios.",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "02 Técnicas de Análisis.pdf",
+      "ruta_repo": "apuntes_moodle/02 Técnicas de Análisis.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23016"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA1",
+      "ra_motivo": "modulo_moodle",
+      "repo": "DESARROLLO-Y-GESTION-TERRITORIAL-2026",
+      "curso": "[2026-2SEM] Desarrollo y Gestión Territorial",
+      "modulo": "I. Crecimiento económico de los territorios.",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "02 SILVA 2005 Desarrollo económico local y competitividad territorial.pdf",
+      "ruta_repo": "apuntes_moodle/02 SILVA 2005 Desarrollo económico local y competitividad territorial.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23016"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA1",
+      "ra_motivo": "modulo_moodle",
+      "repo": "DESARROLLO-Y-GESTION-TERRITORIAL-2026",
+      "curso": "[2026-2SEM] Desarrollo y Gestión Territorial",
+      "modulo": "III. Disparidades territoriales, Convergencia",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "Unidad 3. Concentración.pdf",
+      "ruta_repo": "apuntes_moodle/Unidad 3. Concentración.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23017"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Curso",
+      "ubicacion": "Sección del curso",
+      "archivo": "Guía de aprendizaje - Finanzas Avanzadas.pdf",
+      "ruta_repo": "apuntes_moodle/Guía de aprendizaje - Finanzas Avanzadas.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Curso",
+      "ubicacion": "Sección del curso",
+      "archivo": "Bibliografía - Gitman.pdf",
+      "ruta_repo": "apuntes_moodle/Bibliografía - Gitman.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Curso",
+      "ubicacion": "Sección del curso",
+      "archivo": "Bibliografía - Brealey.pdf",
+      "ruta_repo": "apuntes_moodle/Bibliografía - Brealey.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Curso",
+      "ubicacion": "Sección del curso",
+      "archivo": "Bibliografía - Ross.pdf",
+      "ruta_repo": "apuntes_moodle/Bibliografía - Ross.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Curso",
+      "ubicacion": "Sección del curso",
+      "archivo": "Guía introductoria - Finanzas.pdf",
+      "ruta_repo": "apuntes_moodle/Guía introductoria - Finanzas.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Curso",
+      "ubicacion": "Sección del curso",
+      "archivo": "Relación riesgo rentabilidad.pdf",
+      "ruta_repo": "apuntes_moodle/Relación riesgo rentabilidad.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Curso",
+      "ubicacion": "Sección del curso",
+      "archivo": "Guía de ejercicios 2 - CPA.pdf",
+      "ruta_repo": "apuntes_moodle/Guía de ejercicios 2 - CPA.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Curso",
+      "ubicacion": "Sección del curso",
+      "archivo": "Teoría de mercado de capitales.pdf",
+      "ruta_repo": "apuntes_moodle/Teoría de mercado de capitales.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Curso",
+      "ubicacion": "Sección del curso",
+      "archivo": "Consumo - Inversión.pdf",
+      "ruta_repo": "apuntes_moodle/Consumo - Inversión.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA2",
+      "ra_motivo": "archivo_explicito",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Tema 2",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "RA 2 - Inversión en Activos Reales.pdf",
+      "ruta_repo": "apuntes_moodle/RA 2 - Inversión en Activos Reales.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=2#tabs-tree-start"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA2",
+      "ra_motivo": "modulo_moodle",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Tema 2",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "Guía Finanzas Avanzadas Ing. Comercial.pdf",
+      "ruta_repo": "apuntes_moodle/Guía Finanzas Avanzadas Ing. Comercial.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=2#tabs-tree-start"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA2",
+      "ra_motivo": "modulo_moodle",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Tema 2",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "Ejercicio práctico - Flujo de caja.pdf",
+      "ruta_repo": "apuntes_moodle/Ejercicio práctico - Flujo de caja.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=2#tabs-tree-start"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA2",
+      "ra_motivo": "modulo_moodle",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Tema 2",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "Guía de análisis repaso producto - Finanzas Avanzadas.pdf",
+      "ruta_repo": "apuntes_moodle/Guía de análisis repaso producto - Finanzas Avanzadas.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=2#tabs-tree-start"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA3",
+      "ra_motivo": "archivo_explicito",
       "repo": "FINANZAS-AVANZADAS-2026",
       "curso": "[2026-2SEM] Finanzas Avanzadas",
       "modulo": "Tema 3",
       "ubicacion": "Pestaña del curso",
-      "archivo": "PolÃ­tica de Dividendos.pdf",
-      "ruta_repo": "apuntes_moodle/PolÃ­tica de Dividendos.pdf",
+      "archivo": "Guía de estudio - RA 3.pdf",
+      "ruta_repo": "apuntes_moodle/Guía de estudio - RA 3.pdf",
       "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=3#tabs-tree-start"
     },
     {
       "etiqueta": "[NUEVO]",
+      "ra": "RA3",
+      "ra_motivo": "archivo_explicito",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Tema 3",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "Ejercicios de valoración - RA 3.pdf",
+      "ruta_repo": "apuntes_moodle/Ejercicios de valoración - RA 3.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=3#tabs-tree-start"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA3",
+      "ra_motivo": "modulo_moodle",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Tema 3",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "Política de Dividendos.pdf",
+      "ruta_repo": "apuntes_moodle/Política de Dividendos.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=3#tabs-tree-start"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
       "repo": "PROYECTOS-2026",
       "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
       "modulo": "LITERATURA",
       "ubicacion": "Sección del curso",
-      "archivo": "Pauta para el proyecto (1).pdf",
-      "ruta_repo": "apuntes_moodle/Pauta para el proyecto (1).pdf",
+      "archivo": "Texto Fontaine_Evaluación_Social_de_Proyectos.pdf",
+      "ruta_repo": "apuntes_moodle/Texto Fontaine_Evaluación_Social_de_Proyectos.pdf",
       "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "repo": "PROYECTOS-2026",
+      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
+      "modulo": "INTRODUCCIÓN",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "Evaluación Integrada de Proyectos.pdf",
+      "ruta_repo": "apuntes_moodle/Evaluación Integrada de Proyectos.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23005"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "repo": "PROYECTOS-2026",
+      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
+      "modulo": "SISTEMA NACIONAL DE INVERSIONES",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "Presentación_2.pdf",
+      "ruta_repo": "apuntes_moodle/Presentación_2.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23006"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "repo": "PROYECTOS-2026",
+      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "Evaluación Social Mangueras rev.docx",
+      "ruta_repo": "apuntes_moodle/Evaluación Social Mangueras rev.docx",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "repo": "PROYECTOS-2026",
+      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "Informe Valorización Cascara de Huevo Rev.docx",
+      "ruta_repo": "apuntes_moodle/Informe Valorización Cascara de Huevo Rev.docx",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "repo": "PROYECTOS-2026",
+      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "Vargas,Muñoz,Jofre, REV.docx",
+      "ruta_repo": "apuntes_moodle/Vargas,Muñoz,Jofre, REV.docx",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412"
     }
   ],
   "nota": ""
