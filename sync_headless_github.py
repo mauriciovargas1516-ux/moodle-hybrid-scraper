@@ -918,10 +918,92 @@ def enviar_ntfy(
         print(f"[NTFY] Error al enviar: {e}")
 
 
+
+def construir_resumen_markdown(reporte: dict, gh_owner: str) -> str:
+    lineas = [
+        "# Radar ULagos Virtual — Resumen por RA",
+        "",
+        f"**Última sincronización:** {reporte.get('fecha_chile', '-')} | "
+        f"**Cursos:** {reporte.get('resumen', {}).get('cursos_revisados', 0)} | "
+        f"**Al día:** {reporte.get('resumen', {}).get('sin_cambios', 0)} | "
+        f"**Nuevos:** {reporte.get('resumen', {}).get('nuevos_subidos', 0)}",
+        "",
+    ]
+
+    avisos = reporte.get("avisos_texto", [])
+    if avisos:
+        lineas.append("## Avisos recientes en texto / Meet")
+        for av in avisos:
+            lineas.append(f"### {av.get('repo', '')}")
+            for ln in av.get("nuevas_lineas", [])[:8]:
+                lineas.append(f"- {ln}")
+            for lk in av.get("nuevos_links", []):
+                lineas.append(f"- [Entrar a reunión]({lk})")
+        lineas.append("")
+
+    novedades = reporte.get("novedades_detalle", [])
+    if novedades:
+        lineas.append(f"## Últimas novedades ({len(novedades)})")
+        lineas.append("| RA | Ramo | Archivo | Módulo | Detalle |")
+        lineas.append("| :--- | :--- | :--- | :--- | :--- |")
+        for it in novedades:
+            link_gh = f"https://github.com/{gh_owner}/{it['repo']}/blob/main/{quote(it['ruta_repo'])}"
+            det = f"{it.get('tamano_txt', '')}" + (f" · {it['paginas']}p" if it.get("paginas") else "")
+            lineas.append(
+                f"| **{it.get('ra', 'General')}** | `{it['repo']}` | "
+                f"[{it['archivo']}]({link_gh}) | {it.get('modulo', '-')} | {det or '-'} |"
+            )
+        lineas.append("")
+
+    lineas.append("## Mapa completo por Asignatura y RA")
+    for r_key, r_info in reporte.get("repos", {}).items():
+        if r_key not in MAPA_APPS_STREAMLIT:
+            continue
+        ra_map = r_info.get("resumen_ra") or {}
+        res_txt = " · ".join(f"**{k}:** {v}" for k, v in sorted(ra_map.items()))
+        app_u = MAPA_APPS_STREAMLIT.get(r_key, "")
+        lineas.append(f"### {r_key}")
+        lineas.append(f"{r_info.get('curso', '')} — {res_txt}" + (f" · [Abrir App]({app_u})" if app_u else ""))
+        lineas.append("")
+        lineas.append("| RA | Archivo | Módulo | Info |")
+        lineas.append("| :--- | :--- | :--- | :--- |")
+        det_ord = sorted(r_info.get("archivos_detalle", []), key=lambda x: (x.get("ra", ""), x.get("archivo", "").lower()))
+        for d_it in det_ord:
+            link_gh = f"https://github.com/{gh_owner}/{r_key}/blob/main/{quote(d_it.get('ruta_repo', ''))}"
+            info_s = str(d_it.get("tamano") or "")
+            if d_it.get("paginas"):
+                info_s = f"{info_s} · {d_it['paginas']}p" if info_s else f"{d_it['paginas']}p"
+            lineas.append(
+                f"| **{d_it.get('ra', 'General')}** | [{d_it['archivo']}]({link_gh}) | "
+                f"{d_it.get('modulo', '-')} | {info_s or '-'} |"
+            )
+        lineas.append("")
+
+    return "\n".join(lineas) + "\n"
+
+
+def subir_archivo_raiz_repo(gh_client, repo_dest: str, nombre_archivo: str, contenido: bytes) -> str:
+    url = f"https://api.github.com/repos/{gh_client.owner}/{repo_dest}/contents/{quote(nombre_archivo)}"
+    sha_remoto = None
+    r_get = gh_client.session.get(url, timeout=20)
+    if r_get.status_code == 200:
+        sha_remoto = r_get.json().get("sha")
+    if sha_remoto == git_blob_sha(contenido):
+        return "sin_cambios"
+    payload = {
+        "message": f"Robot Moodle: actualizar {nombre_archivo}",
+        "content": base64.b64encode(contenido).decode("ascii"),
+    }
+    if sha_remoto:
+        payload["sha"] = sha_remoto
+    r_put = gh_client.session.put(url, json=payload, timeout=30)
+    return "actualizado" if r_put.status_code in (200, 201) else f"error_{r_put.status_code}"
+
+
 def notificar_novedades_ntfy(reporte: dict, gh_owner: str):
     detalles = reporte.get("novedades_detalle", [])
     modo_prueba = os.environ.get("NTFY_TEST", "false").lower() == "true"
-    url_lista_completa = f"https://github.com/{gh_owner}/moodle-hybrid-scraper/blob/main/ultimo_sync.json"
+    url_lista_completa = f"https://github.com/{gh_owner}/github-context-extractor/blob/main/RESUMEN_ULAGOS.md"
 
     if detalles:
         primer = detalles[0]
@@ -1360,6 +1442,14 @@ def main():
     reporte["estado"] = "OK"
     with open("ultimo_sync.json", "w", encoding="utf-8") as f:
         json.dump(reporte, f, ensure_ascii=False, indent=2)
+
+    if gh_client:
+        try:
+            md_txt = construir_resumen_markdown(reporte, gh_owner)
+            est_md = subir_archivo_raiz_repo(gh_client, "github-context-extractor", "RESUMEN_ULAGOS.md", md_txt.encode("utf-8"))
+            print(f"  [RESUMEN MD] github-context-extractor/RESUMEN_ULAGOS.md -> {est_md}")
+        except Exception as _ex_md:
+            print(f"  [RESUMEN MD] Error: {_ex_md}")
 
     notificar_novedades_ntfy(reporte, gh_owner)
     notificar_avisos_texto_ntfy(reporte)
