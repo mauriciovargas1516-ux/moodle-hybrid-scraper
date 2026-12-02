@@ -372,6 +372,116 @@ def clasificar_ra_con_capa4(
     return ra, motivo
 
 
+
+_RE_LINK_REUNION = re.compile(
+    r"https?://(?:meet\.google\.com/[a-z0-9\-]+|(?:[a-z0-9\-]+\.)?zoom\.us/j/[\w?=&\-]+|teams\.microsoft\.com/l/meetup-join/[^\s<>]+)",
+    re.IGNORECASE,
+)
+
+_RE_TEXTO_URGENTE = re.compile(
+    r"\b(control|prueba|evaluaci[oó]n|examen|fecha|viernes|lunes|martes|mi[eé]rcoles|jueves|s[aá]bado|virtual|meet|zoom|suspend|cambio|reprogram|entrega|plazo|tachado)\b",
+    re.IGNORECASE,
+)
+
+
+def extraer_bloques_texto_curso(soup: BeautifulSoup, url_base: str = ""):
+    links_reunion = []
+    vistos_lk = set()
+
+    def _add_link(u: str):
+        u_c = u.strip().rstrip(".,;)")
+        if u_c and u_c not in vistos_lk:
+            vistos_lk.add(u_c)
+            links_reunion.append(u_c)
+
+    contenedor = soup.select_one("#region-main .course-content") or soup.select_one("#region-main") or soup
+    for a in contenedor.find_all("a", href=True):
+        m = _RE_LINK_REUNION.search(a["href"])
+        if m:
+            _add_link(m.group(0))
+
+    selectores = [
+        ".course-content .summary",
+        ".course-content .summarytext",
+        ".course-content li.modtype_label .contentwithoutlink",
+        ".course-content li.modtype_label .no-overflow",
+        ".course-content .activity-description",
+    ]
+    nodos = []
+    for sel in selectores:
+        nodos.extend(contenedor.select(sel))
+
+    ruido_ui = {
+        "marcar como hecha", "hecho", "por hacer", "ver", "abrir", "cerrar",
+        "progreso general", "haga clic aqui para entrar al curso",
+    }
+    lineas = []
+    vistas_l = set()
+
+    for nodo in nodos:
+        clon = BeautifulSoup(str(nodo), "html.parser")
+        for tag_del in clon.find_all(["del", "s", "strike"]):
+            t_d = re.sub(r"\s+", " ", tag_del.get_text(" ", strip=True)).strip()
+            if t_d:
+                tag_del.replace_with(f"[TACHADO: {t_d}]")
+
+        bruto = clon.get_text("\n", strip=True)
+        for m in _RE_LINK_REUNION.finditer(bruto):
+            _add_link(m.group(0))
+
+        for ln in bruto.splitlines():
+            ln_c = re.sub(r"\s+", " ", ln).strip()
+            if len(ln_c) < 6 or len(ln_c) > 260:
+                continue
+            if _norm_ra(ln_c) in ruido_ui:
+                continue
+            if ln_c not in vistas_l:
+                vistas_l.add(ln_c)
+                lineas.append(ln_c)
+
+    return lineas[:120], links_reunion[:10]
+
+
+def notificar_avisos_texto_ntfy(reporte: dict):
+    avisos = reporte.get("avisos_texto", [])
+    if not avisos:
+        return
+
+    bloques = []
+    primer_meet = ""
+    primer_moodle = "https://www.ulagosvirtual.cl/my/"
+    es_urg = False
+
+    for idx, av in enumerate(avisos[:5]):
+        if idx == 0:
+            primer_moodle = av.get("url_moodle") or primer_moodle
+        if av.get("nuevos_links") and not primer_meet:
+            primer_meet = av["nuevos_links"][0]
+        if av.get("es_urgente"):
+            es_urg = True
+
+        corto = str(av["repo"]).replace("-2026", "").replace("DESARROLLO-Y-GESTION-", "").replace("GESTION-", "")
+        lineas_b = [f"■ {corto}:"]
+        for ln in av.get("nuevas_lineas", [])[:6]:
+            lineas_b.append(f"  • {ln}")
+        for lk in av.get("nuevos_links", [])[:2]:
+            lineas_b.append(f"  Reunión: {lk}")
+        bloques.append("\n".join(lineas_b))
+
+    acciones = []
+    if primer_meet:
+        acciones.append(("Entrar a clase", primer_meet))
+    acciones.append(("Ir a Moodle", primer_moodle))
+
+    enviar_ntfy(
+        titulo=f"ULagos Aviso en Texto ({len(avisos)} ramo(s))",
+        mensaje="\n\n".join(bloques),
+        prioridad="urgent" if es_urg else "high",
+        click_url=primer_meet or primer_moodle,
+        acciones=acciones,
+    )
+
+
 def limpiar_nombre(nombre: str) -> str:
     limpio = re.sub(r'[\\/*?:"<>|]', "", str(nombre)).strip()
     limpio = re.sub(r"\s+", " ", limpio)
@@ -974,8 +1084,18 @@ def main():
         "repos": {},
         "novedades": [],
         "novedades_detalle": [],
+        "avisos_texto": [],
+        "textos_cursos": {},
         "nota": "",
     }
+
+    prev_textos_cursos = {}
+    if os.path.exists("ultimo_sync.json"):
+        try:
+            with open("ultimo_sync.json", "r", encoding="utf-8") as _fp_prev:
+                prev_textos_cursos = json.load(_fp_prev).get("textos_cursos", {}) or {}
+        except Exception:
+            prev_textos_cursos = {}
 
     if not usuario or not clave:
         reporte["estado"] = "ERROR_CONFIG"
@@ -1033,6 +1153,33 @@ def main():
 
         soup = BeautifulSoup(html_curso, "html.parser")
         modulo_inicial = detectar_pestana_activa(soup) or "General"
+
+        # Radar de texto plano, fechas tachadas y links de Meet/Zoom
+        clave_txt = repo_dest or nombre_curso
+        lineas_txt, links_meet = extraer_bloques_texto_curso(soup, url_curso)
+        reporte["textos_cursos"][clave_txt] = {
+            "lineas": lineas_txt,
+            "links_meet": links_meet,
+        }
+        prev_c = prev_textos_cursos.get(clave_txt)
+        if prev_c is None:
+            print(f"  [RADAR TEXTO] Baseline guardado ({len(lineas_txt)} lineas, {len(links_meet)} links).")
+        else:
+            prev_l_set = set(prev_c.get("lineas", []))
+            prev_k_set = set(prev_c.get("links_meet", []))
+            nuevas_l = [ln for ln in lineas_txt if ln not in prev_l_set]
+            nuevos_k = [lk for lk in links_meet if lk not in prev_k_set]
+            if nuevas_l or nuevos_k:
+                es_urg = bool(nuevos_k) or any(_RE_TEXTO_URGENTE.search(ln) for ln in nuevas_l)
+                reporte["avisos_texto"].append({
+                    "repo": clave_txt,
+                    "curso": nombre_curso,
+                    "url_moodle": url_curso,
+                    "nuevas_lineas": nuevas_l[:12],
+                    "nuevos_links": nuevos_k[:4],
+                    "es_urgente": es_urg,
+                })
+                print(f"  [AVISO TEXTO] {clave_txt}: +{len(nuevas_l)} linea(s), +{len(nuevos_k)} link(s) Meet/Zoom.")
 
         links_recurso = {}
         links_carpetas = {}
@@ -1215,6 +1362,7 @@ def main():
         json.dump(reporte, f, ensure_ascii=False, indent=2)
 
     notificar_novedades_ntfy(reporte, gh_owner)
+    notificar_avisos_texto_ntfy(reporte)
 
     print("\n=== RESUMEN ROBOT MOODLE ===")
     print(json.dumps(reporte["resumen"], ensure_ascii=False, indent=2))
