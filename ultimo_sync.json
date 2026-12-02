@@ -1,12 +1,12 @@
 {
-  "fecha_utc": "2026-12-01 09:08:06 UTC",
-  "fecha_chile": "2026-12-01 06:08 Chile",
+  "fecha_utc": "2026-12-02 08:19:43 UTC",
+  "fecha_chile": "2026-12-02 05:19 Chile",
   "estado": "OK",
   "carpeta_destino": "apuntes_moodle",
   "push_multirepo_activo": true,
   "resumen": {
     "cursos_revisados": 6,
-    "nuevos_subidos": 0,
+    "nuevos_subidos": 2,
     "actualizados": 0,
     "sin_cambios": 117,
     "ignorados": 17,
@@ -99,8 +99,8 @@
     },
     "FINANZAS-AVANZADAS-2026": {
       "curso": "[2026-2SEM] Finanzas Avanzadas",
-      "total_detectados": 24,
-      "nuevos": 0,
+      "total_detectados": 25,
+      "nuevos": 1,
       "actualizados": 0,
       "sin_cambios": 24,
       "archivos": [
@@ -127,13 +127,14 @@
         "Formulario RA 3 - Finanzas - Estructura de Capital.pdf",
         "GuÃ­a de estudio - RA 3.pdf",
         "Ejercicio estructura de capital - Empresa ProRunner.pdf",
-        "Ejercicios de valoraciÃ³n - RA 3.pdf"
+        "Ejercicios de valoraciÃ³n - RA 3.pdf",
+        "PolÃ­tica de Dividendos.pdf"
       ]
     },
     "PROYECTOS-2026": {
       "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
-      "total_detectados": 35,
-      "nuevos": 0,
+      "total_detectados": 36,
+      "nuevos": 1,
       "actualizados": 0,
       "sin_cambios": 35,
       "archivos": [
@@ -171,7 +172,8 @@
         "Informe ValorizaciÃ³n Cascara de Huevo Rev.docx",
         "Vargas,MuÃ±oz,Jofre, REV.docx",
         "INFORME PROYECTO PAPEL CIRCULAR REV.docx",
-        "Proyecto Aceite.docx"
+        "Proyecto Aceite.docx",
+        "Pauta para el proyecto (1).pdf"
       ]
     },
     "[2026]A1: Introducción al Deporte Paralímpico": {
@@ -188,7 +190,31 @@
       ]
     }
   },
-  "novedades": [],
-  "novedades_detalle": [],
+  "novedades": [
+    "[NUEVO] FINANZAS-AVANZADAS-2026/apuntes_moodle/PolÃ­tica de Dividendos.pdf",
+    "[NUEVO] PROYECTOS-2026/apuntes_moodle/Pauta para el proyecto (1).pdf"
+  ],
+  "novedades_detalle": [
+    {
+      "etiqueta": "[NUEVO]",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Tema 3",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "PolÃ­tica de Dividendos.pdf",
+      "ruta_repo": "apuntes_moodle/PolÃ­tica de Dividendos.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=3#tabs-tree-start"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "repo": "PROYECTOS-2026",
+      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
+      "modulo": "LITERATURA",
+      "ubicacion": "Sección del curso",
+      "archivo": "Pauta para el proyecto (1).pdf",
+      "ruta_repo": "apuntes_moodle/Pauta para el proyecto (1).pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068"
+    }
+  ],
   "nota": ""
 }
