@@ -44,6 +44,117 @@ MAPEO_REPOS_CURSOS = {
 }
 
 
+
+import unicodedata as _unicodedata
+
+
+def _norm_ra(texto: str) -> str:
+    s = str(texto or "").strip().lower()
+    s = "".join(c for c in _unicodedata.normalize("NFD", s) if _unicodedata.category(c) != "Mn")
+    return re.sub(r"\s+", " ", s)
+
+
+REGLAS_MODULO_RA = {
+    "DESARROLLO-Y-GESTION-TERRITORIAL-2026": [
+        (r"\b(iv|v|vi)\b|\bunidad\s*[456]\b|sistemas productivos|ordenamiento territorial|indicadores de desarrollo", "RA2"),
+        (r"\b(i|ii|iii)\b|\bunidad\s*[123]\b|crecimiento economico|espacio geografico|disparidades", "RA1"),
+    ],
+    "FINANZAS-AVANZADAS-2026": [
+        (r"\btema\s*1\b|\bunidad\s*1\b", "RA1"),
+        (r"\btema\s*2\b|\bunidad\s*2\b", "RA2"),
+        (r"\btema\s*[34]\b|\bunidad\s*[34]\b", "RA3"),
+    ],
+    "PROYECTOS-2026": [
+        (r"ambiental|\bea\b|valoracion", "RA2"),
+        (r"social|formulacion|marco logico|privada", "RA1"),
+    ],
+    "GESTION-TRIBUTARIA-2026": [
+        (r"renta|f22|regimenes", "RA3"),
+        (r"\biva\b|dl\s*825|f29", "RA2"),
+        (r"codigo tributario|fiscaliz|infraccion|delito|notificacion", "RA1"),
+    ],
+}
+
+REGLAS_KEYWORDS_RA = {
+    "DESARROLLO-Y-GESTION-TERRITORIAL-2026": [
+        ("General", ["programa", "autoresas", "guia de aprendizaje", "bibliografia"]),
+        ("RA2", [
+            "04 spl", "dini", "ucinet", "datos.xlsx", "mipe", "cadenas de valor", "cadena de valor",
+            "unidad 4", "unidad 5", "unidad 6", "06 ot", "rondinelli", "guttman",
+            "subdere", "prot", "ordenamiento territorial", "critic", "indices de desarrollo",
+            "ponderar indice", "aislamiento",
+        ]),
+        ("RA1", [
+            "localizacion", "datos base", "manual59", "lira", "crecimiento economico",
+            "tecnicas de analisis", "mancilla", "silva 2005", "tesis doctoral", "a smith",
+            "liceos", "actividad_mapa", "pib regional", "poblacion", "lorenz", "gini",
+            "theil", "convergencia", "figueroa", "riuelme", "reat", "ejemplo 1 te",
+            "unidad 3", "disparidades", "concentracion",
+        ]),
+    ],
+    "FINANZAS-AVANZADAS-2026": [
+        ("General", ["programa", "guia de aprendizaje", "bibliografia", "gitman", "brealey", "ross"]),
+        ("RA3", [
+            "estructura de capital", "prorunner", "dividendos", "modigliani", "valoracion",
+            "recompra", "eficiencia de mercados",
+        ]),
+        ("RA2", [
+            "activos reales", "flujo de caja", "incertidumbre", "repaso producto",
+            "guia finanzas avanzadas",
+        ]),
+        ("RA1", [
+            "intro a las finanzas", "guia introductoria", "riesgo rentabilidad",
+            "frontera eficiente", "cpa", "mercado financiero", "mercado de capitales",
+            "consumo - inversion", "consumo-inversion", "markowitz", "capm", "fisher",
+        ]),
+    ],
+    "PROYECTOS-2026": [
+        ("General", ["pauta para el proyecto", "ideas de proyectos", "notas.pdf", "programa", "rev.docx", "proyecto aceite", "evaluacion integrada de proyectos"]),
+        ("RA2", [
+            "clase ea", "clse 16 nov", "clase 16 nov", "ambiental", "barzev", "dixon",
+            "hedonic", "costo de viaje", "contingente", "seia", "economia abierta",
+        ]),
+        ("RA1", [
+            "clase1", "clase2", "clase3", "clase 1 e social", "clase 2", "clase 3 e social",
+            "ortegon", "fontaine", "metodologia-general", "precios-sociales", "girs",
+            "residuos", "trabajo 1", "arbol de problemas", "marco logico", "presentacion_2",
+            "e social", "evaluacion social", "doc009289",
+        ]),
+    ],
+    "GESTION-TRIBUTARIA-2026": [
+        ("General", ["programa", "bibliografia"]),
+        ("RA3", ["renta", "f22", "regimen", "pro pyme"]),
+        ("RA2", ["iva", "ejerc-", "maestranza bio bio", "f29", "credito fiscal", "dl 825"]),
+        ("RA1", ["fiscalizador", "infraccion", "sancion", "delito", "notificacion", "facturas falsas", "codigo tributario"]),
+    ],
+}
+
+
+def clasificar_ra_archivo(repo_dest: str, nombre_archivo: str, modulo: str = "", ubicacion: str = ""):
+    nom_n = _norm_ra(nombre_archivo)
+    mod_n = _norm_ra(modulo)
+    ubi_n = _norm_ra(ubicacion)
+
+    for fuente, txt_c in (("archivo_explicito", nom_n), ("modulo_explicito", mod_n), ("ubicacion_explicita", ubi_n)):
+        m_ra = re.search(r"\bra\s*([1-5])\b", txt_c)
+        if m_ra:
+            return f"RA{m_ra.group(1)}", fuente
+
+    for ra_k, kws in REGLAS_KEYWORDS_RA.get(repo_dest or "", []):
+        if ra_k == "General" and any(kw in nom_n for kw in kws):
+            return "General", "keyword_general"
+
+    for pat, ra_val in REGLAS_MODULO_RA.get(repo_dest or "", []):
+        if re.search(pat, mod_n) or re.search(pat, ubi_n):
+            return ra_val, "modulo_moodle"
+
+    for ra_k, kws in REGLAS_KEYWORDS_RA.get(repo_dest or "", []):
+        if ra_k != "General" and any(kw in nom_n for kw in kws):
+            return ra_k, "keyword_tema"
+
+    return "General", "sin_match"
+
+
 def limpiar_nombre(nombre: str) -> str:
     limpio = re.sub(r'[\\/*?:"<>|]', "", str(nombre)).strip()
     limpio = re.sub(r"\s+", " ", limpio)
@@ -496,8 +607,9 @@ def notificar_novedades_ntfy(reporte: dict, gh_owner: str):
                 primer_link_gh = link_gh
                 primer_link_moodle = link_moodle
 
+            etq_ra = f" [{item.get('ra', 'General')}]" if item.get("ra") else ""
             bloques.append(
-                f"• {item['etiqueta']} {item['repo']}\n"
+                f"• {item['etiqueta']} {item['repo']}{etq_ra}\n"
                 f"  Módulo: {item['modulo']}\n"
                 f"  Ubicación: {item['ubicacion']}\n"
                 f"  Archivo: {item['archivo']}"
@@ -705,7 +817,16 @@ def main():
 
         info_repo = reporte["repos"].setdefault(
             repo_dest or nombre_curso,
-            {"curso": nombre_curso, "total_detectados": 0, "nuevos": 0, "actualizados": 0, "sin_cambios": 0, "archivos": []},
+            {
+                "curso": nombre_curso,
+                "total_detectados": 0,
+                "nuevos": 0,
+                "actualizados": 0,
+                "sin_cambios": 0,
+                "resumen_ra": {},
+                "archivos": [],
+                "archivos_detalle": [],
+            },
         )
 
         vistos_en_curso = set()
@@ -717,8 +838,24 @@ def main():
             if nom in vistos_en_curso:
                 continue
             vistos_en_curso.add(nom)
+
+            modulo = meta_recurso.get("modulo") or "General"
+            ubicacion = meta_recurso.get("ubicacion") or "Sección del curso"
+            url_moodle = meta_recurso.get("url_moodle") or url_curso
+            ra_etq, ra_motivo = clasificar_ra_archivo(repo_dest or nombre_curso, nom, modulo, ubicacion)
+
             info_repo["total_detectados"] += 1
             info_repo["archivos"].append(nom)
+            info_repo["resumen_ra"][ra_etq] = info_repo["resumen_ra"].get(ra_etq, 0) + 1
+            info_repo["archivos_detalle"].append({
+                "archivo": nom,
+                "ra": ra_etq,
+                "ra_motivo": ra_motivo,
+                "modulo": modulo,
+                "ubicacion": ubicacion,
+                "url_moodle": url_moodle,
+                "ruta_repo": f"{carpeta_dest}/{nom}",
+            })
 
             if gh_client and repo_dest:
                 res_up = gh_client.subir_si_cambio(repo_dest, carpeta_dest, nom, data)
@@ -732,13 +869,11 @@ def main():
                         info_repo["actualizados"] += 1
 
                     ruta_repo = f"{carpeta_dest}/{nom}"
-                    modulo = meta_recurso.get("modulo") or "General"
-                    ubicacion = meta_recurso.get("ubicacion") or "Sección del curso"
-                    url_moodle = meta_recurso.get("url_moodle") or url_curso
-
-                    reporte["novedades"].append(f"{etiqueta} {repo_dest}/{ruta_repo}")
+                    reporte["novedades"].append(f"{etiqueta} [{ra_etq}] {repo_dest}/{ruta_repo}")
                     reporte["novedades_detalle"].append({
                         "etiqueta": etiqueta,
+                        "ra": ra_etq,
+                        "ra_motivo": ra_motivo,
                         "repo": repo_dest,
                         "curso": nombre_curso,
                         "modulo": modulo,
@@ -747,12 +882,30 @@ def main():
                         "ruta_repo": ruta_repo,
                         "url_moodle": url_moodle,
                     })
-                    print(f"  {etiqueta} {repo_dest}/{ruta_repo} | Módulo: {modulo} | {ubicacion}")
+                    print(f"  {etiqueta} [{ra_etq}] {repo_dest}/{ruta_repo} | Módulo: {modulo} | {ubicacion}")
                 elif res_up == "sin_cambios":
                     reporte["resumen"]["sin_cambios"] += 1
                     info_repo["sin_cambios"] += 1
                 else:
                     reporte["resumen"]["errores"] += 1
+
+        if gh_client and repo_dest and info_repo["archivos_detalle"]:
+            detalle_ord = sorted(info_repo["archivos_detalle"], key=lambda x: (x["ra"], x["archivo"].lower()))
+            por_ra = {}
+            for item_d in detalle_ord:
+                por_ra.setdefault(item_d["ra"], []).append(item_d["archivo"])
+            indice_payload = {
+                "repo": repo_dest,
+                "curso": nombre_curso,
+                "carpeta": carpeta_dest,
+                "total_archivos": len(detalle_ord),
+                "resumen_ra": dict(sorted(info_repo["resumen_ra"].items())),
+                "por_ra": por_ra,
+                "archivos": detalle_ord,
+            }
+            bytes_idx = (json.dumps(indice_payload, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+            est_idx = gh_client.subir_si_cambio(repo_dest, carpeta_dest, "INDICE_RA.json", bytes_idx)
+            print(f"  [INDICE_RA] {repo_dest}/{carpeta_dest}/INDICE_RA.json -> {est_idx}")
 
     reporte["estado"] = "OK"
     with open("ultimo_sync.json", "w", encoding="utf-8") as f:
