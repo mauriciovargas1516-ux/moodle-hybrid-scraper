@@ -155,6 +155,223 @@ def clasificar_ra_archivo(repo_dest: str, nombre_archivo: str, modulo: str = "",
     return "General", "sin_match"
 
 
+
+MAPA_APPS_STREAMLIT = {
+    "DESARROLLO-Y-GESTION-TERRITORIAL-2026": "https://desarrollo-y-gestion-territorial-2026-azi4k3liecm2g45r97lkff.streamlit.app/",
+    "FINANZAS-AVANZADAS-2026": "https://finanzas-avanzadas-2026-nxvqzsfrrtgu9e92javcli.streamlit.app/",
+    "PROYECTOS-2026": "https://proyectos-2026-boqbuffwgsafjmtq7nezgh.streamlit.app/",
+    "GESTION-TRIBUTARIA-2026": "https://gestion-tributaria-2026-avecwdhabftj7rjnx5knmb.streamlit.app/",
+}
+
+_STOPWORDS_ES = {
+    "para", "como", "desde", "hasta", "entre", "sobre", "bajo", "ante", "hacia",
+    "segun", "mediante", "durante", "contra", "donde", "cuando", "quien", "cual",
+    "cuales", "estos", "estas", "aquel", "aquella", "todos", "todas", "otros",
+    "otras", "mismo", "misma", "puede", "pueden", "deben", "traves", "forma",
+    "nivel", "parte", "clase", "curso", "modulo", "unidad", "tema", "pagina",
+    "universidad", "lagos", "ingenieria", "comercial", "asignatura", "semestre",
+    "docente", "profesor", "profesora", "alumno", "estudiante", "estudiantes",
+    "aprendizaje", "resultado", "resultados", "evaluacion", "evaluaciones",
+    "actividad", "actividades", "bibliografia", "general", "objetivo", "objetivos",
+    "contenidos", "contenido", "horas", "creditos", "semana", "semanas", "fecha",
+    "ponderacion", "criterio", "criterios", "desempeno", "evidencia", "evidencias",
+    "proceso", "producto", "taller", "control", "prueba", "guia", "programa",
+    "chile", "osorno", "puerto", "montt", "ulagos", "2024", "2025", "2026",
+}
+
+_PYPDF_LISTO = None
+
+
+def _asegurar_pypdf() -> bool:
+    global _PYPDF_LISTO
+    if _PYPDF_LISTO is not None:
+        return _PYPDF_LISTO
+    try:
+        import pypdf  # noqa: F401
+        _PYPDF_LISTO = True
+        return True
+    except ImportError:
+        try:
+            import subprocess
+            r = subprocess.run(
+                [sys.executable, "-m", "pip", "install", "-q", "pypdf"],
+                capture_output=True,
+                timeout=60,
+            )
+            if r.returncode == 0:
+                import pypdf  # noqa: F401
+                print("[CAPA 4] pypdf instalado en vivo OK.")
+                _PYPDF_LISTO = True
+                return True
+        except Exception:
+            pass
+    _PYPDF_LISTO = False
+    return False
+
+
+def _formatear_tamano(num_bytes: int) -> str:
+    kb = num_bytes / 1024.0
+    if kb >= 1024.0:
+        return f"{kb / 1024.0:.1f} MB".replace(".", ",")
+    return f"{max(1, int(round(kb)))} KB"
+
+
+def _tokenizar_palabras_clave(texto: str) -> list:
+    norm = _norm_ra(texto)
+    toks = re.findall(r"[a-z]{4,}", norm)
+    return [t for t in toks if t not in _STOPWORDS_ES]
+
+
+def analizar_pdf_en_memoria(nombre_archivo: str, data: bytes, max_pags: int = 3) -> dict:
+    info = {
+        "paginas": None,
+        "titulo_pdf": "",
+        "texto_muestra": "",
+        "es_programa": False,
+        "texto_programa": "",
+    }
+    if not nombre_archivo.lower().endswith(".pdf") or not data or not _asegurar_pypdf():
+        return info
+
+    nom_n = _norm_ra(nombre_archivo)
+    es_prog = any(k in nom_n for k in ("programa", "guia de aprendizaje", "silabo", "planificacion", "cronograma"))
+    info["es_programa"] = es_prog
+
+    try:
+        import io as _io
+        from pypdf import PdfReader
+        reader = PdfReader(_io.BytesIO(data))
+        n_pags = len(reader.pages)
+        info["paginas"] = n_pags
+
+        lim = min(n_pags, 15 if es_prog else max_pags)
+        trozos = []
+        for idx_p in range(lim):
+            try:
+                t_p = reader.pages[idx_p].extract_text() or ""
+                if t_p.strip():
+                    trozos.append(t_p)
+            except Exception:
+                pass
+
+        texto_junto = "\n".join(trozos)
+        info["texto_muestra"] = texto_junto[:4500]
+        if es_prog:
+            info["texto_programa"] = texto_junto[:24000]
+
+        titulo_cand = ""
+        if trozos:
+            for ln in trozos[0].splitlines():
+                ln_c = re.sub(r"\s+", " ", ln).strip()
+                ln_n = _norm_ra(ln_c)
+                if len(ln_c) < 6 or len(ln_c) > 95:
+                    continue
+                if any(g in ln_n for g in ("universidad de los lagos", "facultad de", "departamento de", "ingenieria comercial", "campus osorno", "semestre")):
+                    continue
+                if re.fullmatch(r"[\d\s/\-.:]+", ln_c):
+                    continue
+                titulo_cand = ln_c
+                break
+        if not titulo_cand and reader.metadata and getattr(reader.metadata, "title", None):
+            t_meta = re.sub(r"\s+", " ", str(reader.metadata.title)).strip()
+            if 5 <= len(t_meta) <= 95 and not t_meta.lower().startswith(("microsoft", "powerpoint", "slide", "untitled")):
+                titulo_cand = t_meta
+        info["titulo_pdf"] = titulo_cand[:85]
+    except Exception:
+        pass
+    return info
+
+
+def aprender_ra_desde_programas(items_curso: list) -> dict:
+    from collections import Counter
+    bloques_ra = {}
+    pat_ra = re.compile(
+        r"(?:resultado\s+de\s+aprendizaje|resultados\s+de\s+aprendizaje|\bra)\s*[:\-n°º#.]*\s*([1-5])\b",
+        re.IGNORECASE,
+    )
+
+    for it in items_curso:
+        meta_pdf = it.get("meta_pdf") or {}
+        if not meta_pdf.get("es_programa"):
+            continue
+        txt_p = meta_pdf.get("texto_programa") or ""
+        if len(txt_p) < 120:
+            continue
+        matches = list(pat_ra.finditer(txt_p))
+        if len(matches) < 2:
+            continue
+        for i_m, m in enumerate(matches):
+            ra_key = f"RA{m.group(1)}"
+            ini = m.start()
+            fin = matches[i_m + 1].start() if (i_m + 1) < len(matches) else min(len(txt_p), ini + 2500)
+            bloques_ra.setdefault(ra_key, []).append(txt_p[ini:fin])
+
+    if len(bloques_ra) < 2:
+        return {}
+
+    contadores = {ra_k: Counter(_tokenizar_palabras_clave(" ".join(segs))) for ra_k, segs in bloques_ra.items()}
+    df_doc = Counter()
+    for cnt in contadores.values():
+        for w in cnt:
+            df_doc[w] += 1
+
+    n_ras = len(contadores)
+    perfil = {}
+    for ra_k, cnt in contadores.items():
+        elegidas = [w for w, freq in cnt.most_common(45) if df_doc[w] < n_ras or freq >= 3][:22]
+        if elegidas:
+            perfil[ra_k] = elegidas
+    return perfil
+
+
+def clasificar_ra_con_capa4(
+    repo_dest: str,
+    nombre_archivo: str,
+    modulo: str,
+    ubicacion: str,
+    meta_pdf: dict,
+    perfil_programa: dict,
+):
+    ra, motivo = clasificar_ra_archivo(repo_dest, nombre_archivo, modulo, ubicacion)
+    if ra != "General" or motivo == "keyword_general":
+        return ra, motivo
+
+    txt_pdf = _norm_ra((meta_pdf or {}).get("texto_muestra", ""))
+    if len(txt_pdf) < 40:
+        return ra, motivo
+
+    m_ex = re.search(r"(?:resultado\s+de\s+aprendizaje|\bra)\s*[:\-n°º]*\s*([1-5])\b", txt_pdf[:1800])
+    if m_ex:
+        return f"RA{m_ex.group(1)}", "pdf_explicito"
+
+    if perfil_programa:
+        toks_doc = set(_tokenizar_palabras_clave(txt_pdf))
+        puntajes = {}
+        for ra_k, kws_p in perfil_programa.items():
+            hits = sum(1 for w in kws_p if w in toks_doc)
+            if hits:
+                puntajes[ra_k] = hits
+        if puntajes:
+            orden = sorted(puntajes.items(), key=lambda x: x[1], reverse=True)
+            mejor_ra, mejor_pts = orden[0]
+            seg_pts = orden[1][1] if len(orden) > 1 else 0
+            if mejor_pts >= 2 and mejor_pts > seg_pts:
+                return mejor_ra, "pdf_programa_auto"
+
+    mejor_kw_ra, mejor_kw_hits = None, 0
+    for ra_k, kws in REGLAS_KEYWORDS_RA.get(repo_dest or "", []):
+        if ra_k == "General":
+            continue
+        hits = sum(1 for kw in kws if kw in txt_pdf)
+        if hits > mejor_kw_hits:
+            mejor_kw_hits = hits
+            mejor_kw_ra = ra_k
+    if mejor_kw_ra and mejor_kw_hits >= 1:
+        return mejor_kw_ra, "pdf_contenido"
+
+    return ra, motivo
+
+
 def limpiar_nombre(nombre: str) -> str:
     limpio = re.sub(r'[\\/*?:"<>|]', "", str(nombre)).strip()
     limpio = re.sub(r"\s+", " ", limpio)
@@ -594,56 +811,105 @@ def enviar_ntfy(
 def notificar_novedades_ntfy(reporte: dict, gh_owner: str):
     detalles = reporte.get("novedades_detalle", [])
     modo_prueba = os.environ.get("NTFY_TEST", "false").lower() == "true"
+    url_lista_completa = f"https://github.com/{gh_owner}/moodle-hybrid-scraper/blob/main/ultimo_sync.json"
 
     if detalles:
-        bloques = []
-        primer_link_gh = ""
-        primer_link_moodle = ""
+        primer = detalles[0]
+        primer_link_gh = f"https://github.com/{gh_owner}/{primer['repo']}/blob/main/{quote(primer['ruta_repo'])}"
+        primer_link_moodle = primer.get("url_moodle") or "https://www.ulagosvirtual.cl/my/"
+        primer_link_app = MAPA_APPS_STREAMLIT.get(primer["repo"], "")
 
-        for idx, item in enumerate(detalles[:6]):
-            link_gh = f"https://github.com/{gh_owner}/{item['repo']}/blob/main/{quote(item['ruta_repo'])}"
-            link_moodle = item.get("url_moodle") or "https://www.ulagosvirtual.cl/my/"
-            if idx == 0:
-                primer_link_gh = link_gh
-                primer_link_moodle = link_moodle
+        if len(detalles) <= 6:
+            bloques = []
+            for item in detalles:
+                etq_ra = f" [{item.get('ra', 'General')}]" if item.get("ra") else ""
+                ext_up = os.path.splitext(item["archivo"])[1].lstrip(".").upper() or "DOC"
+                partes_meta = [ext_up]
+                if item.get("tamano_txt"):
+                    partes_meta.append(item["tamano_txt"])
+                if item.get("paginas"):
+                    partes_meta.append(f"{item['paginas']} págs")
+                linea_meta = " · ".join(partes_meta)
 
-            etq_ra = f" [{item.get('ra', 'General')}]" if item.get("ra") else ""
-            bloques.append(
-                f"• {item['etiqueta']} {item['repo']}{etq_ra}\n"
-                f"  Módulo: {item['modulo']}\n"
-                f"  Ubicación: {item['ubicacion']}\n"
-                f"  Archivo: {item['archivo']}"
-            )
+                linea_tit = ""
+                tit_pdf = item.get("titulo_detectado") or ""
+                if tit_pdf and (
+                    item["archivo"].lower().startswith(("apunte_", "doc0"))
+                    or _norm_ra(tit_pdf)[:18] not in _norm_ra(item["archivo"])
+                ):
+                    linea_tit = f"\n  Portada: {tit_pdf}"
 
-        if len(detalles) > 6:
-            bloques.append(f"... y {len(detalles) - 6} archivo(s) más.")
-
-        acciones = [("Ver en GitHub", primer_link_gh)]
-        if primer_link_moodle:
-            acciones.append(("Ir a Moodle", primer_link_moodle))
+                bloques.append(
+                    f"• {item['etiqueta']} {item['repo']}{etq_ra}\n"
+                    f"  Módulo: {item['modulo']} ({item['ubicacion']})\n"
+                    f"  Archivo: {item['archivo']} ({linea_meta}){linea_tit}"
+                )
+            cuerpo = "\n\n".join(bloques)
+            acciones = [("Ver en GitHub", primer_link_gh)]
+            if primer_link_moodle:
+                acciones.append(("Ir a Moodle", primer_link_moodle))
+            if primer_link_app:
+                acciones.append(("Abrir App", primer_link_app))
+            click_dest = primer_link_gh
+        else:
+            # Lote grande (>6): formato compacto agrupado por ramo para que quepa completo en ntfy
+            por_repo = {}
+            for it in detalles:
+                por_repo.setdefault(it["repo"], []).append(it)
+            lineas = []
+            for r_nom, lst in por_repo.items():
+                corto = r_nom.replace("-2026", "").replace("DESARROLLO-Y-GESTION-", "").replace("GESTION-", "")
+                lineas.append(f"■ {corto} ({len(lst)}):")
+                for it in lst:
+                    ra = it.get("ra", "General")
+                    p_str = f" · {it['paginas']}p" if it.get("paginas") else ""
+                    t_str = it.get("tamano_txt", "")
+                    meta = f" ({t_str}{p_str})" if (t_str or p_str) else ""
+                    lineas.append(f"  • [{ra}] {it['archivo']}{meta}")
+            cuerpo = "\n".join(lineas)
+            if len(cuerpo.encode("utf-8")) > 3700:
+                cuerpo = cuerpo[:3200].rsplit("\n", 1)[0] + "\n... (abre 'Lista completa' para ver todos)"
+            acciones = [
+                ("Lista completa", url_lista_completa),
+                ("Ir a Moodle", primer_link_moodle),
+            ]
+            if primer_link_app:
+                acciones.append(("Abrir App", primer_link_app))
+            click_dest = url_lista_completa
 
         enviar_ntfy(
             titulo=f"ULagos Virtual: {len(detalles)} novedad(es)",
-            mensaje="\n\n".join(bloques),
+            mensaje=cuerpo,
             prioridad="high",
-            click_url=primer_link_gh,
+            click_url=click_dest,
             acciones=acciones,
         )
     elif modo_prueba:
         res = reporte["resumen"]
         url_repo = f"https://github.com/{gh_owner}/moodle-hybrid-scraper"
+        lineas_ra = [
+            f"Corrida: {reporte['fecha_chile']} | Cada 3h (08:00-23:00 CL)",
+            f"Cursos: {res['cursos_revisados']} | Al día: {res['sin_cambios']} | Nuevos: {res['nuevos_subidos']}",
+            "",
+            "Mapa inteligente por RA:",
+        ]
+        for r_key, r_info in reporte.get("repos", {}).items():
+            if r_key not in MAPA_APPS_STREAMLIT:
+                continue
+            corto = r_key.replace("-2026", "").replace("DESARROLLO-Y-GESTION-", "").replace("GESTION-", "")
+            ra_map = r_info.get("resumen_ra") or {}
+            desglose = " | ".join(f"{k}: {v}" for k, v in sorted(ra_map.items()))
+            auto_tag = " [Auto-Prog]" if r_info.get("programa_ra_auto") else ""
+            lineas_ra.append(f"• {corto}: {r_info.get('total_detectados', 0)} ({desglose}){auto_tag}")
+
         enviar_ntfy(
-            titulo="Robot ULagos OK (Prueba)",
-            mensaje=(
-                f"Corrida: {reporte['fecha_chile']}\n"
-                f"Frecuencia: cada 3 h (08:00 a 23:00 CL)\n"
-                f"Cursos revisados: {res['cursos_revisados']}\n"
-                f"Archivos al día: {res['sin_cambios']} (sin novedades)."
-            ),
-            click_url=url_repo,
+            titulo="Robot ULagos RA-AI OK",
+            mensaje="\n".join(lineas_ra),
+            click_url=url_lista_completa,
             acciones=[
-                ("Ver en GitHub", url_repo),
+                ("Lista completa", url_lista_completa),
                 ("Ir a Moodle", "https://www.ulagosvirtual.cl/my/"),
+                ("Super Hub", "https://app-context-extractor-cl8x5kwfdodzvmx7m3vean.streamlit.app/"),
             ],
         )
 
@@ -824,11 +1090,13 @@ def main():
                 "actualizados": 0,
                 "sin_cambios": 0,
                 "resumen_ra": {},
+                "programa_ra_auto": {},
                 "archivos": [],
                 "archivos_detalle": [],
             },
         )
 
+        items_descargados = []
         vistos_en_curso = set()
         for idx_l, (link, meta_recurso) in enumerate(sorted(links_recurso.items()), start=1):
             est, nom, data = descargar_recurso_memoria(sesion, link, idx_l)
@@ -838,11 +1106,39 @@ def main():
             if nom in vistos_en_curso:
                 continue
             vistos_en_curso.add(nom)
+            meta_pdf = analizar_pdf_en_memoria(nom, data)
+            items_descargados.append({
+                "nom": nom,
+                "data": data,
+                "meta_recurso": meta_recurso,
+                "meta_pdf": meta_pdf,
+            })
+
+        perfil_programa = aprender_ra_desde_programas(items_descargados)
+        if perfil_programa:
+            info_repo["programa_ra_auto"] = {k: v[:10] for k, v in sorted(perfil_programa.items())}
+            print(f"  [AUTO-PROGRAMA] Perfil RA aprendido del curso: {list(sorted(perfil_programa.keys()))}")
+
+        for item_c in items_descargados:
+            nom = item_c["nom"]
+            data = item_c["data"]
+            meta_recurso = item_c["meta_recurso"]
+            meta_pdf = item_c["meta_pdf"]
 
             modulo = meta_recurso.get("modulo") or "General"
             ubicacion = meta_recurso.get("ubicacion") or "Sección del curso"
             url_moodle = meta_recurso.get("url_moodle") or url_curso
-            ra_etq, ra_motivo = clasificar_ra_archivo(repo_dest or nombre_curso, nom, modulo, ubicacion)
+            ra_etq, ra_motivo = clasificar_ra_con_capa4(
+                repo_dest or nombre_curso,
+                nom,
+                modulo,
+                ubicacion,
+                meta_pdf,
+                perfil_programa,
+            )
+            tam_txt = _formatear_tamano(len(data))
+            pags = meta_pdf.get("paginas")
+            tit_det = meta_pdf.get("titulo_pdf") or ""
 
             info_repo["total_detectados"] += 1
             info_repo["archivos"].append(nom)
@@ -853,6 +1149,9 @@ def main():
                 "ra_motivo": ra_motivo,
                 "modulo": modulo,
                 "ubicacion": ubicacion,
+                "paginas": pags,
+                "tamano": tam_txt,
+                "titulo_detectado": tit_det,
                 "url_moodle": url_moodle,
                 "ruta_repo": f"{carpeta_dest}/{nom}",
             })
@@ -879,10 +1178,13 @@ def main():
                         "modulo": modulo,
                         "ubicacion": ubicacion,
                         "archivo": nom,
+                        "paginas": pags,
+                        "tamano_txt": tam_txt,
+                        "titulo_detectado": tit_det,
                         "ruta_repo": ruta_repo,
                         "url_moodle": url_moodle,
                     })
-                    print(f"  {etiqueta} [{ra_etq}] {repo_dest}/{ruta_repo} | Módulo: {modulo} | {ubicacion}")
+                    print(f"  {etiqueta} [{ra_etq}|{ra_motivo}] {repo_dest}/{ruta_repo} ({tam_txt})")
                 elif res_up == "sin_cambios":
                     reporte["resumen"]["sin_cambios"] += 1
                     info_repo["sin_cambios"] += 1
@@ -900,6 +1202,7 @@ def main():
                 "carpeta": carpeta_dest,
                 "total_archivos": len(detalle_ord),
                 "resumen_ra": dict(sorted(info_repo["resumen_ra"].items())),
+                "programa_ra_auto": info_repo.get("programa_ra_auto", {}),
                 "por_ra": por_ra,
                 "archivos": detalle_ord,
             }
