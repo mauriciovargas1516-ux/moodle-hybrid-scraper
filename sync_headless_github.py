@@ -325,8 +325,17 @@ def descargar_recurso_memoria(sesion: requests.Session, url: str, num: int, nomb
 
     if "Content-Disposition" in res.headers:
         cd = res.headers["Content-Disposition"]
-        if "filename=" in cd:
-            nombre_real = cd.split("filename=")[1].split(";")[0].strip("\"' ").replace('"', "")
+        if "filename*=" in cd or "filename=" in cd:
+            if "filename*=" in cd:
+                from urllib.parse import unquote
+                raw_fn = cd.split("filename*=")[1].split(";")[0].strip("\"' ")
+                nombre_real = unquote(raw_fn.split("''", 1)[-1])
+            else:
+                nombre_real = cd.split("filename=")[1].split(";")[0].strip("\"' ").replace('"', "")
+                try:
+                    nombre_real = nombre_real.encode("latin-1").decode("utf-8")
+                except (UnicodeEncodeError, UnicodeDecodeError):
+                    pass
             _, ext = os.path.splitext(nombre_real)
             if ext:
                 ext_final = ext.lower()
