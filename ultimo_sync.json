@@ -1,12 +1,12 @@
 {
-  "fecha_utc": "2026-12-02 12:21:01 UTC",
-  "fecha_chile": "2026-12-02 09:21 Chile",
+  "fecha_utc": "2026-12-03 12:58:25 UTC",
+  "fecha_chile": "2026-12-03 09:58 Chile",
   "estado": "OK",
   "carpeta_destino": "apuntes_moodle",
   "push_multirepo_activo": true,
   "resumen": {
     "cursos_revisados": 6,
-    "nuevos_subidos": 0,
+    "nuevos_subidos": 3,
     "actualizados": 0,
     "sin_cambios": 119,
     "ignorados": 17,
@@ -1195,13 +1195,13 @@
     },
     "PROYECTOS-2026": {
       "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
-      "total_detectados": 36,
-      "nuevos": 0,
+      "total_detectados": 39,
+      "nuevos": 3,
       "actualizados": 0,
       "sin_cambios": 36,
       "resumen_ra": {
         "RA1": 20,
-        "General": 11,
+        "General": 14,
         "RA2": 5
       },
       "programa_ra_auto": {},
@@ -1241,7 +1241,10 @@
         "Vargas,Muñoz,Jofre, REV.docx",
         "INFORME PROYECTO PAPEL CIRCULAR REV.docx",
         "Proyecto Aceite.docx",
-        "Pauta para el proyecto (1).pdf"
+        "Pauta para el proyecto (1).pdf",
+        "Tetrapak.docx",
+        "Reutilización de Plumas_REV.docx",
+        "Reciclaje de residuos eléctricos REV.docx"
       ],
       "archivos_detalle": [
         {
@@ -1675,6 +1678,42 @@
           "titulo_detectado": "Términos de Referencia para la realización del proyecto",
           "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
           "ruta_repo": "apuntes_moodle/Pauta para el proyecto (1).pdf"
+        },
+        {
+          "archivo": "Tetrapak.docx",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "Trabajos con comentarios",
+          "ubicacion": "Pestaña del curso",
+          "paginas": null,
+          "tamano": "1,7 MB",
+          "titulo_detectado": "",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+          "ruta_repo": "apuntes_moodle/Tetrapak.docx"
+        },
+        {
+          "archivo": "Reutilización de Plumas_REV.docx",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "Trabajos con comentarios",
+          "ubicacion": "Pestaña del curso",
+          "paginas": null,
+          "tamano": "3,1 MB",
+          "titulo_detectado": "",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+          "ruta_repo": "apuntes_moodle/Reutilización de Plumas_REV.docx"
+        },
+        {
+          "archivo": "Reciclaje de residuos eléctricos REV.docx",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "Trabajos con comentarios",
+          "ubicacion": "Pestaña del curso",
+          "paginas": null,
+          "tamano": "6,1 MB",
+          "titulo_detectado": "",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+          "ruta_repo": "apuntes_moodle/Reciclaje de residuos eléctricos REV.docx"
         }
       ]
     },
@@ -1746,8 +1785,58 @@
       ]
     }
   },
-  "novedades": [],
-  "novedades_detalle": [],
+  "novedades": [
+    "[NUEVO] [General] PROYECTOS-2026/apuntes_moodle/Tetrapak.docx",
+    "[NUEVO] [General] PROYECTOS-2026/apuntes_moodle/Reutilización de Plumas_REV.docx",
+    "[NUEVO] [General] PROYECTOS-2026/apuntes_moodle/Reciclaje de residuos eléctricos REV.docx"
+  ],
+  "novedades_detalle": [
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "General",
+      "ra_motivo": "sin_match",
+      "repo": "PROYECTOS-2026",
+      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "Tetrapak.docx",
+      "paginas": null,
+      "tamano_txt": "1,7 MB",
+      "titulo_detectado": "",
+      "ruta_repo": "apuntes_moodle/Tetrapak.docx",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "repo": "PROYECTOS-2026",
+      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "Reutilización de Plumas_REV.docx",
+      "paginas": null,
+      "tamano_txt": "3,1 MB",
+      "titulo_detectado": "",
+      "ruta_repo": "apuntes_moodle/Reutilización de Plumas_REV.docx",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412"
+    },
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "repo": "PROYECTOS-2026",
+      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "Reciclaje de residuos eléctricos REV.docx",
+      "paginas": null,
+      "tamano_txt": "6,1 MB",
+      "titulo_detectado": "",
+      "ruta_repo": "apuntes_moodle/Reciclaje de residuos eléctricos REV.docx",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412"
+    }
+  ],
   "avisos_texto": [],
   "textos_cursos": {
     "GESTION-TRIBUTARIA-2026": {
