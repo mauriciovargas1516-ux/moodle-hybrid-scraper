@@ -1,14 +1,14 @@
 {
-  "fecha_utc": "2026-12-10 04:44:31 UTC",
-  "fecha_chile": "2026-12-10 01:44 Chile",
+  "fecha_utc": "2026-12-11 03:57:01 UTC",
+  "fecha_chile": "2026-12-11 00:57 Chile",
   "estado": "OK",
   "carpeta_destino": "apuntes_moodle",
   "push_multirepo_activo": true,
   "resumen": {
     "cursos_revisados": 6,
-    "nuevos_subidos": 8,
-    "actualizados": 5,
-    "sin_cambios": 120,
+    "nuevos_subidos": 1,
+    "actualizados": 0,
+    "sin_cambios": 133,
     "ignorados": 19,
     "errores": 0
   },
@@ -16,9 +16,9 @@
     "GESTION-TRIBUTARIA-2026": {
       "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
       "total_detectados": 28,
-      "nuevos": 6,
-      "actualizados": 5,
-      "sin_cambios": 17,
+      "nuevos": 0,
+      "actualizados": 0,
+      "sin_cambios": 28,
       "resumen_ra": {
         "RA1": 5,
         "RA2": 9,
@@ -920,9 +920,9 @@
     "FINANZAS-AVANZADAS-2026": {
       "curso": "[2026-2SEM] Finanzas Avanzadas",
       "total_detectados": 27,
-      "nuevos": 1,
+      "nuevos": 0,
       "actualizados": 0,
-      "sin_cambios": 26,
+      "sin_cambios": 27,
       "resumen_ra": {
         "General": 5,
         "RA1": 10,
@@ -1325,13 +1325,13 @@
     },
     "PROYECTOS-2026": {
       "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
-      "total_detectados": 40,
+      "total_detectados": 41,
       "nuevos": 1,
       "actualizados": 0,
-      "sin_cambios": 39,
+      "sin_cambios": 40,
       "resumen_ra": {
         "RA1": 21,
-        "General": 13,
+        "General": 14,
         "RA2": 6
       },
       "programa_ra_auto": {},
@@ -1375,7 +1375,8 @@
         "Tetrapak.docx",
         "Reutilización de Plumas_REV.docx",
         "Reciclaje de residuos eléctricos REV.docx",
-        "Ejercicio 09,12.pdf"
+        "Ejercicio 09,12.pdf",
+        "FERTILIZANTE CAPILAR.docx"
       ],
       "archivos_detalle": [
         {
@@ -1857,6 +1858,18 @@
           "titulo_detectado": "Lagos. En las comunas costeras hay una mayor desempleo y el empleo por cuenta propia ",
           "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23008",
           "ruta_repo": "apuntes_moodle/Ejercicio 09,12.pdf"
+        },
+        {
+          "archivo": "FERTILIZANTE CAPILAR.docx",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "Trabajos con comentarios",
+          "ubicacion": "Pestaña del curso",
+          "paginas": null,
+          "tamano": "3,3 MB",
+          "titulo_detectado": "",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+          "ruta_repo": "apuntes_moodle/FERTILIZANTE CAPILAR.docx"
         }
       ]
     },
@@ -1929,218 +1942,38 @@
     }
   },
   "novedades": [
-    "[NUEVO] [RA3] GESTION-TRIBUTARIA-2026/apuntes_moodle/Caso 02-Andes Data Analytics SpA.pdf",
-    "[NUEVO] [RA3] GESTION-TRIBUTARIA-2026/apuntes_moodle/Rubrica Informe Seleccion Regimen Tributario.pdf",
-    "[NUEVO] [RA3] GESTION-TRIBUTARIA-2026/apuntes_moodle/Rubrica Presentacion Oral.pdf",
-    "[ACTUALIZADO] [RA3] GESTION-TRIBUTARIA-2026/apuntes_moodle/apunte_21.pdf",
-    "[ACTUALIZADO] [General] GESTION-TRIBUTARIA-2026/apuntes_moodle/apunte_22.pdf",
-    "[ACTUALIZADO] [RA3] GESTION-TRIBUTARIA-2026/apuntes_moodle/apunte_23.pdf",
-    "[ACTUALIZADO] [RA2] GESTION-TRIBUTARIA-2026/apuntes_moodle/apunte_24.pdf",
-    "[ACTUALIZADO] [RA3] GESTION-TRIBUTARIA-2026/apuntes_moodle/apunte_25.pdf",
-    "[NUEVO] [General] GESTION-TRIBUTARIA-2026/apuntes_moodle/apunte_26.pdf",
-    "[NUEVO] [General] GESTION-TRIBUTARIA-2026/apuntes_moodle/apunte_27.pdf",
-    "[NUEVO] [RA1] GESTION-TRIBUTARIA-2026/apuntes_moodle/apunte_28.pdf",
-    "[NUEVO] [RA3] FINANZAS-AVANZADAS-2026/apuntes_moodle/Ejercicio - Estructura de Capital 2.pdf",
-    "[NUEVO] [RA2] PROYECTOS-2026/apuntes_moodle/Ejercicio 09,12.pdf"
+    "[NUEVO] [General] PROYECTOS-2026/apuntes_moodle/FERTILIZANTE CAPILAR.docx"
   ],
   "novedades_detalle": [
     {
       "etiqueta": "[NUEVO]",
-      "ra": "RA3",
-      "ra_motivo": "pdf_contenido",
-      "repo": "GESTION-TRIBUTARIA-2026",
-      "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
-      "modulo": "Tema 2",
-      "ubicacion": "Pestaña del curso",
-      "archivo": "Caso 02-Andes Data Analytics SpA.pdf",
-      "paginas": 2,
-      "tamano_txt": "110 KB",
-      "titulo_detectado": "Evaluación GTTD",
-      "ruta_repo": "apuntes_moodle/Caso 02-Andes Data Analytics SpA.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056&section=2#tabs-tree-start"
-    },
-    {
-      "etiqueta": "[NUEVO]",
-      "ra": "RA3",
-      "ra_motivo": "keyword_tema",
-      "repo": "GESTION-TRIBUTARIA-2026",
-      "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
-      "modulo": "Tema 2",
-      "ubicacion": "Pestaña del curso",
-      "archivo": "Rubrica Informe Seleccion Regimen Tributario.pdf",
-      "paginas": 2,
-      "tamano_txt": "63 KB",
-      "titulo_detectado": "Tarea de Análisis: Selección del Régimen Tributario",
-      "ruta_repo": "apuntes_moodle/Rubrica Informe Seleccion Regimen Tributario.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056&section=2#tabs-tree-start"
-    },
-    {
-      "etiqueta": "[NUEVO]",
-      "ra": "RA3",
-      "ra_motivo": "pdf_contenido",
-      "repo": "GESTION-TRIBUTARIA-2026",
-      "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
-      "modulo": "Tema 2",
-      "ubicacion": "Pestaña del curso",
-      "archivo": "Rubrica Presentacion Oral.pdf",
-      "paginas": 2,
-      "tamano_txt": "81 KB",
-      "titulo_detectado": "Rúbrica de Presentación Oral (PowerPoint)",
-      "ruta_repo": "apuntes_moodle/Rubrica Presentacion Oral.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056&section=2#tabs-tree-start"
-    },
-    {
-      "etiqueta": "[ACTUALIZADO]",
-      "ra": "RA3",
-      "ra_motivo": "pdf_contenido",
-      "repo": "GESTION-TRIBUTARIA-2026",
-      "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
-      "modulo": "Actividad : Evaluación N°1",
-      "ubicacion": "Sección del curso",
-      "archivo": "apunte_21.pdf",
-      "paginas": 4,
-      "tamano_txt": "233 KB",
-      "titulo_detectado": "¿QUÉ SON LOS IMPUESTOS?",
-      "ruta_repo": "apuntes_moodle/apunte_21.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056"
-    },
-    {
-      "etiqueta": "[ACTUALIZADO]",
       "ra": "General",
       "ra_motivo": "sin_match",
-      "repo": "GESTION-TRIBUTARIA-2026",
-      "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
-      "modulo": "Actividad : Evaluación N°1",
-      "ubicacion": "Sección del curso",
-      "archivo": "apunte_22.pdf",
-      "paginas": 5,
-      "tamano_txt": "888 KB",
-      "titulo_detectado": "ORIGEN DE LOS IMPUESTOS",
-      "ruta_repo": "apuntes_moodle/apunte_22.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056"
-    },
-    {
-      "etiqueta": "[ACTUALIZADO]",
-      "ra": "RA3",
-      "ra_motivo": "pdf_contenido",
-      "repo": "GESTION-TRIBUTARIA-2026",
-      "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
-      "modulo": "Actividad : Evaluación N°1",
-      "ubicacion": "Sección del curso",
-      "archivo": "apunte_23.pdf",
-      "paginas": 4,
-      "tamano_txt": "314 KB",
-      "titulo_detectado": "¿QUIÉNES SON LOS",
-      "ruta_repo": "apuntes_moodle/apunte_23.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056"
-    },
-    {
-      "etiqueta": "[ACTUALIZADO]",
-      "ra": "RA2",
-      "ra_motivo": "pdf_contenido",
-      "repo": "GESTION-TRIBUTARIA-2026",
-      "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
-      "modulo": "Actividad : Evaluación N°1",
-      "ubicacion": "Sección del curso",
-      "archivo": "apunte_24.pdf",
-      "paginas": 4,
-      "tamano_txt": "409 KB",
-      "titulo_detectado": "TIPOS DE IMPUESTOS EN CHILE",
-      "ruta_repo": "apuntes_moodle/apunte_24.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056"
-    },
-    {
-      "etiqueta": "[ACTUALIZADO]",
-      "ra": "RA3",
-      "ra_motivo": "pdf_contenido",
-      "repo": "GESTION-TRIBUTARIA-2026",
-      "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
-      "modulo": "Actividad : Evaluación N°1",
-      "ubicacion": "Sección del curso",
-      "archivo": "apunte_25.pdf",
-      "paginas": 6,
-      "tamano_txt": "387 KB",
-      "titulo_detectado": "LAS RENTAS Y SU CLASIFICACIÓN",
-      "ruta_repo": "apuntes_moodle/apunte_25.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056"
-    },
-    {
-      "etiqueta": "[NUEVO]",
-      "ra": "General",
-      "ra_motivo": "sin_match",
-      "repo": "GESTION-TRIBUTARIA-2026",
-      "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
-      "modulo": "Actividad : Evaluación N°1",
-      "ubicacion": "Sección del curso",
-      "archivo": "apunte_26.pdf",
-      "paginas": 7,
-      "tamano_txt": "532 KB",
-      "titulo_detectado": "CICLO DE VIDA DEL",
-      "ruta_repo": "apuntes_moodle/apunte_26.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056"
-    },
-    {
-      "etiqueta": "[NUEVO]",
-      "ra": "General",
-      "ra_motivo": "sin_match",
-      "repo": "GESTION-TRIBUTARIA-2026",
-      "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
-      "modulo": "Actividad : Evaluación N°1",
-      "ubicacion": "Sección del curso",
-      "archivo": "apunte_27.pdf",
-      "paginas": 11,
-      "tamano_txt": "1,3 MB",
-      "titulo_detectado": "EDUCACIÓN FISCAL",
-      "ruta_repo": "apuntes_moodle/apunte_27.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056"
-    },
-    {
-      "etiqueta": "[NUEVO]",
-      "ra": "RA1",
-      "ra_motivo": "pdf_contenido",
-      "repo": "GESTION-TRIBUTARIA-2026",
-      "curso": "[2026-2SEM] Gestión Tributaria Para La Toma De Decisiones",
-      "modulo": "Actividad : Evaluación N°1",
-      "ubicacion": "Sección del curso",
-      "archivo": "apunte_28.pdf",
-      "paginas": 6,
-      "tamano_txt": "513 KB",
-      "titulo_detectado": "DERECHOS Y DEBERES DE LOS",
-      "ruta_repo": "apuntes_moodle/apunte_28.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4056"
-    },
-    {
-      "etiqueta": "[NUEVO]",
-      "ra": "RA3",
-      "ra_motivo": "modulo_moodle",
-      "repo": "FINANZAS-AVANZADAS-2026",
-      "curso": "[2026-2SEM] Finanzas Avanzadas",
-      "modulo": "Tema 3",
-      "ubicacion": "Pestaña del curso",
-      "archivo": "Ejercicio - Estructura de Capital 2.pdf",
-      "paginas": 1,
-      "tamano_txt": "48 KB",
-      "titulo_detectado": "Ejercicios",
-      "ruta_repo": "apuntes_moodle/Ejercicio - Estructura de Capital 2.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=3#tabs-tree-start"
-    },
-    {
-      "etiqueta": "[NUEVO]",
-      "ra": "RA2",
-      "ra_motivo": "modulo_moodle",
       "repo": "PROYECTOS-2026",
       "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
-      "modulo": "INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL",
+      "modulo": "Trabajos con comentarios",
       "ubicacion": "Pestaña del curso",
-      "archivo": "Ejercicio 09,12.pdf",
-      "paginas": 1,
-      "tamano_txt": "59 KB",
-      "titulo_detectado": "Lagos. En las comunas costeras hay una mayor desempleo y el empleo por cuenta propia ",
-      "ruta_repo": "apuntes_moodle/Ejercicio 09,12.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23008"
+      "archivo": "FERTILIZANTE CAPILAR.docx",
+      "paginas": null,
+      "tamano_txt": "3,3 MB",
+      "titulo_detectado": "",
+      "ruta_repo": "apuntes_moodle/FERTILIZANTE CAPILAR.docx",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412"
     }
   ],
-  "avisos_texto": [],
+  "avisos_texto": [
+    {
+      "repo": "PROYECTOS-2026",
+      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+      "nuevas_lineas": [
+        "Aquí presentar el carpeta comprimida el informe final en word+excel+otros anexos",
+        "Este informe debe ser igual al pdf entregado en documento anterior. Debe incorporar en la ultima página si usó IA en algún apartado para su elaboración, en tal caso agregar la(o las) instrucción, pregunta o indicación utilizadas"
+      ],
+      "nuevos_links": [],
+      "es_urgente": false
+    }
+  ],
   "textos_cursos": {
     "GESTION-TRIBUTARIA-2026": {
       "lineas": [
@@ -2288,7 +2121,9 @@
         ", he contruido esta pauta con requisitos minimos para la formulacion del proyecto.",
         "Todos los proyectos son distintos, por favor analizar elementos que sean necesarios a agregar, adecuar o mejorar respecto de lo indicado en el documento, de modo que sea adecuado a su caso.",
         "Para este caso, Ud. debe colocarse en el rol de evaluador de una iniciativa de inversion.",
-        "Favor subir última presentación del proyecto"
+        "Favor subir última presentación del proyecto",
+        "Aquí presentar el carpeta comprimida el informe final en word+excel+otros anexos",
+        "Este informe debe ser igual al pdf entregado en documento anterior. Debe incorporar en la ultima página si usó IA en algún apartado para su elaboración, en tal caso agregar la(o las) instrucción, pregunta o indicación utilizadas"
       ],
       "links_meet": []
     },
