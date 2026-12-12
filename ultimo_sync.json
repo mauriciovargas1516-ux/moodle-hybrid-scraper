@@ -1,14 +1,14 @@
 {
-  "fecha_utc": "2026-12-11 03:57:01 UTC",
-  "fecha_chile": "2026-12-11 00:57 Chile",
+  "fecha_utc": "2026-12-12 03:49:03 UTC",
+  "fecha_chile": "2026-12-12 00:49 Chile",
   "estado": "OK",
   "carpeta_destino": "apuntes_moodle",
   "push_multirepo_activo": true,
   "resumen": {
     "cursos_revisados": 6,
-    "nuevos_subidos": 1,
+    "nuevos_subidos": 2,
     "actualizados": 0,
-    "sin_cambios": 133,
+    "sin_cambios": 134,
     "ignorados": 19,
     "errores": 0
   },
@@ -408,16 +408,41 @@
     },
     "DESARROLLO-Y-GESTION-TERRITORIAL-2026": {
       "curso": "[2026-2SEM] Desarrollo y Gestión Territorial",
-      "total_detectados": 38,
-      "nuevos": 0,
+      "total_detectados": 39,
+      "nuevos": 1,
       "actualizados": 0,
       "sin_cambios": 38,
       "resumen_ra": {
         "RA1": 20,
         "RA2": 17,
-        "General": 1
+        "General": 2
       },
-      "programa_ra_auto": {},
+      "programa_ra_auto": {
+        "RA1": [
+          "espacio",
+          "geografico",
+          "territorio",
+          "teorias",
+          "economico",
+          "indicadores",
+          "conceptos",
+          "analisis",
+          "regional",
+          "relaciona"
+        ],
+        "RA2": [
+          "desarrollo",
+          "territorial",
+          "indicadores",
+          "cepal",
+          "economia",
+          "economico",
+          "http",
+          "https",
+          "aplica",
+          "sistemas"
+        ]
+      },
       "archivos": [
         "Liceos.xlsx",
         "La_teoria_de_la_localizacion.pdf",
@@ -456,6 +481,7 @@
         "01 Caso_CRITIC_ejemplo_UV.xlsx",
         "20261124 CRITIC corregido UV.rmd",
         "ACTIVIDAD INDICES DE DESARROLLO.pdf",
+        "Programa DGT.pdf",
         "Autoresas.pdf"
       ],
       "archivos_detalle": [
@@ -904,6 +930,18 @@
           "ruta_repo": "apuntes_moodle/ACTIVIDAD INDICES DE DESARROLLO.pdf"
         },
         {
+          "archivo": "Programa DGT.pdf",
+          "ra": "General",
+          "ra_motivo": "keyword_general",
+          "modulo": "Desarrollo y Gestión Territorial 2026",
+          "ubicacion": "Sección del curso",
+          "paginas": 5,
+          "tamano": "322 KB",
+          "titulo_detectado": "PROGRAMA DE ASIGNATURA",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4070",
+          "ruta_repo": "apuntes_moodle/Programa DGT.pdf"
+        },
+        {
           "archivo": "Autoresas.pdf",
           "ra": "General",
           "ra_motivo": "keyword_general",
@@ -919,15 +957,15 @@
     },
     "FINANZAS-AVANZADAS-2026": {
       "curso": "[2026-2SEM] Finanzas Avanzadas",
-      "total_detectados": 27,
-      "nuevos": 0,
+      "total_detectados": 28,
+      "nuevos": 1,
       "actualizados": 0,
       "sin_cambios": 27,
       "resumen_ra": {
         "General": 5,
         "RA1": 10,
         "RA2": 5,
-        "RA3": 7
+        "RA3": 8
       },
       "programa_ra_auto": {
         "RA1": [
@@ -994,7 +1032,8 @@
         "Ejercicios de valoración - RA 3.pdf",
         "Política de Dividendos.pdf",
         "Estructura de Capital - Materia.pdf",
-        "Ejercicio - Estructura de Capital 2.pdf"
+        "Ejercicio - Estructura de Capital 2.pdf",
+        "Ejercicios adicionales para estudio.pdf"
       ],
       "archivos_detalle": [
         {
@@ -1320,15 +1359,27 @@
           "titulo_detectado": "Ejercicios",
           "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=3#tabs-tree-start",
           "ruta_repo": "apuntes_moodle/Ejercicio - Estructura de Capital 2.pdf"
+        },
+        {
+          "archivo": "Ejercicios adicionales para estudio.pdf",
+          "ra": "RA3",
+          "ra_motivo": "modulo_moodle",
+          "modulo": "Tema 3",
+          "ubicacion": "Pestaña del curso",
+          "paginas": 3,
+          "tamano": "107 KB",
+          "titulo_detectado": "Ejercicios adicionales para estudio",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=3#tabs-tree-start",
+          "ruta_repo": "apuntes_moodle/Ejercicios adicionales para estudio.pdf"
         }
       ]
     },
     "PROYECTOS-2026": {
       "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
       "total_detectados": 41,
-      "nuevos": 1,
+      "nuevos": 0,
       "actualizados": 0,
-      "sin_cambios": 40,
+      "sin_cambios": 41,
       "resumen_ra": {
         "RA1": 21,
         "General": 14,
@@ -1942,38 +1993,42 @@
     }
   },
   "novedades": [
-    "[NUEVO] [General] PROYECTOS-2026/apuntes_moodle/FERTILIZANTE CAPILAR.docx"
+    "[NUEVO] [General] DESARROLLO-Y-GESTION-TERRITORIAL-2026/apuntes_moodle/Programa DGT.pdf",
+    "[NUEVO] [RA3] FINANZAS-AVANZADAS-2026/apuntes_moodle/Ejercicios adicionales para estudio.pdf"
   ],
   "novedades_detalle": [
     {
       "etiqueta": "[NUEVO]",
       "ra": "General",
-      "ra_motivo": "sin_match",
-      "repo": "PROYECTOS-2026",
-      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
-      "modulo": "Trabajos con comentarios",
-      "ubicacion": "Pestaña del curso",
-      "archivo": "FERTILIZANTE CAPILAR.docx",
-      "paginas": null,
-      "tamano_txt": "3,3 MB",
-      "titulo_detectado": "",
-      "ruta_repo": "apuntes_moodle/FERTILIZANTE CAPILAR.docx",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412"
-    }
-  ],
-  "avisos_texto": [
+      "ra_motivo": "keyword_general",
+      "repo": "DESARROLLO-Y-GESTION-TERRITORIAL-2026",
+      "curso": "[2026-2SEM] Desarrollo y Gestión Territorial",
+      "modulo": "Desarrollo y Gestión Territorial 2026",
+      "ubicacion": "Sección del curso",
+      "archivo": "Programa DGT.pdf",
+      "paginas": 5,
+      "tamano_txt": "322 KB",
+      "titulo_detectado": "PROGRAMA DE ASIGNATURA",
+      "ruta_repo": "apuntes_moodle/Programa DGT.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4070"
+    },
     {
-      "repo": "PROYECTOS-2026",
-      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
-      "nuevas_lineas": [
-        "Aquí presentar el carpeta comprimida el informe final en word+excel+otros anexos",
-        "Este informe debe ser igual al pdf entregado en documento anterior. Debe incorporar en la ultima página si usó IA en algún apartado para su elaboración, en tal caso agregar la(o las) instrucción, pregunta o indicación utilizadas"
-      ],
-      "nuevos_links": [],
-      "es_urgente": false
+      "etiqueta": "[NUEVO]",
+      "ra": "RA3",
+      "ra_motivo": "modulo_moodle",
+      "repo": "FINANZAS-AVANZADAS-2026",
+      "curso": "[2026-2SEM] Finanzas Avanzadas",
+      "modulo": "Tema 3",
+      "ubicacion": "Pestaña del curso",
+      "archivo": "Ejercicios adicionales para estudio.pdf",
+      "paginas": 3,
+      "tamano_txt": "107 KB",
+      "titulo_detectado": "Ejercicios adicionales para estudio",
+      "ruta_repo": "apuntes_moodle/Ejercicios adicionales para estudio.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=3#tabs-tree-start"
     }
   ],
+  "avisos_texto": [],
   "textos_cursos": {
     "GESTION-TRIBUTARIA-2026": {
       "lineas": [
