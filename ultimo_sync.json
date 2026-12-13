@@ -1,14 +1,14 @@
 {
-  "fecha_utc": "2026-12-12 03:49:03 UTC",
-  "fecha_chile": "2026-12-12 00:49 Chile",
+  "fecha_utc": "2026-12-13 02:26:21 UTC",
+  "fecha_chile": "2026-12-12 23:26 Chile",
   "estado": "OK",
   "carpeta_destino": "apuntes_moodle",
   "push_multirepo_activo": true,
   "resumen": {
     "cursos_revisados": 6,
-    "nuevos_subidos": 2,
+    "nuevos_subidos": 0,
     "actualizados": 0,
-    "sin_cambios": 134,
+    "sin_cambios": 136,
     "ignorados": 19,
     "errores": 0
   },
@@ -409,9 +409,9 @@
     "DESARROLLO-Y-GESTION-TERRITORIAL-2026": {
       "curso": "[2026-2SEM] Desarrollo y Gestión Territorial",
       "total_detectados": 39,
-      "nuevos": 1,
+      "nuevos": 0,
       "actualizados": 0,
-      "sin_cambios": 38,
+      "sin_cambios": 39,
       "resumen_ra": {
         "RA1": 20,
         "RA2": 17,
@@ -958,9 +958,9 @@
     "FINANZAS-AVANZADAS-2026": {
       "curso": "[2026-2SEM] Finanzas Avanzadas",
       "total_detectados": 28,
-      "nuevos": 1,
+      "nuevos": 0,
       "actualizados": 0,
-      "sin_cambios": 27,
+      "sin_cambios": 28,
       "resumen_ra": {
         "General": 5,
         "RA1": 10,
@@ -1992,42 +1992,8 @@
       ]
     }
   },
-  "novedades": [
-    "[NUEVO] [General] DESARROLLO-Y-GESTION-TERRITORIAL-2026/apuntes_moodle/Programa DGT.pdf",
-    "[NUEVO] [RA3] FINANZAS-AVANZADAS-2026/apuntes_moodle/Ejercicios adicionales para estudio.pdf"
-  ],
-  "novedades_detalle": [
-    {
-      "etiqueta": "[NUEVO]",
-      "ra": "General",
-      "ra_motivo": "keyword_general",
-      "repo": "DESARROLLO-Y-GESTION-TERRITORIAL-2026",
-      "curso": "[2026-2SEM] Desarrollo y Gestión Territorial",
-      "modulo": "Desarrollo y Gestión Territorial 2026",
-      "ubicacion": "Sección del curso",
-      "archivo": "Programa DGT.pdf",
-      "paginas": 5,
-      "tamano_txt": "322 KB",
-      "titulo_detectado": "PROGRAMA DE ASIGNATURA",
-      "ruta_repo": "apuntes_moodle/Programa DGT.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4070"
-    },
-    {
-      "etiqueta": "[NUEVO]",
-      "ra": "RA3",
-      "ra_motivo": "modulo_moodle",
-      "repo": "FINANZAS-AVANZADAS-2026",
-      "curso": "[2026-2SEM] Finanzas Avanzadas",
-      "modulo": "Tema 3",
-      "ubicacion": "Pestaña del curso",
-      "archivo": "Ejercicios adicionales para estudio.pdf",
-      "paginas": 3,
-      "tamano_txt": "107 KB",
-      "titulo_detectado": "Ejercicios adicionales para estudio",
-      "ruta_repo": "apuntes_moodle/Ejercicios adicionales para estudio.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=3#tabs-tree-start"
-    }
-  ],
+  "novedades": [],
+  "novedades_detalle": [],
   "avisos_texto": [],
   "textos_cursos": {
     "GESTION-TRIBUTARIA-2026": {
