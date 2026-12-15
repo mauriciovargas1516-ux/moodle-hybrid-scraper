@@ -1,14 +1,14 @@
 {
-  "fecha_utc": "2026-12-14 02:13:42 UTC",
-  "fecha_chile": "2026-12-13 23:13 Chile",
+  "fecha_utc": "2026-12-15 08:04:36 UTC",
+  "fecha_chile": "2026-12-15 05:04 Chile",
   "estado": "OK",
   "carpeta_destino": "apuntes_moodle",
   "push_multirepo_activo": true,
   "resumen": {
     "cursos_revisados": 6,
-    "nuevos_subidos": 1,
+    "nuevos_subidos": 0,
     "actualizados": 0,
-    "sin_cambios": 136,
+    "sin_cambios": 137,
     "ignorados": 19,
     "errores": 0
   },
@@ -958,9 +958,9 @@
     "FINANZAS-AVANZADAS-2026": {
       "curso": "[2026-2SEM] Finanzas Avanzadas",
       "total_detectados": 29,
-      "nuevos": 1,
+      "nuevos": 0,
       "actualizados": 0,
-      "sin_cambios": 28,
+      "sin_cambios": 29,
       "resumen_ra": {
         "General": 5,
         "RA1": 10,
@@ -2005,26 +2005,8 @@
       ]
     }
   },
-  "novedades": [
-    "[NUEVO] [RA3] FINANZAS-AVANZADAS-2026/apuntes_moodle/Formulario RA3 actualizado - Finanzas.pdf"
-  ],
-  "novedades_detalle": [
-    {
-      "etiqueta": "[NUEVO]",
-      "ra": "RA3",
-      "ra_motivo": "archivo_explicito",
-      "repo": "FINANZAS-AVANZADAS-2026",
-      "curso": "[2026-2SEM] Finanzas Avanzadas",
-      "modulo": "Tema 3",
-      "ubicacion": "Pestaña del curso",
-      "archivo": "Formulario RA3 actualizado - Finanzas.pdf",
-      "paginas": 1,
-      "tamano_txt": "97 KB",
-      "titulo_detectado": "Formulario RA3 – Finanzas Avanzadas",
-      "ruta_repo": "apuntes_moodle/Formulario RA3 actualizado - Finanzas.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4069&section=3#tabs-tree-start"
-    }
-  ],
+  "novedades": [],
+  "novedades_detalle": [],
   "avisos_texto": [],
   "textos_cursos": {
     "GESTION-TRIBUTARIA-2026": {
