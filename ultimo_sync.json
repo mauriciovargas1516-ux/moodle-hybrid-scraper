@@ -1,12 +1,12 @@
 {
-  "fecha_utc": "2026-12-16 04:53:24 UTC",
-  "fecha_chile": "2026-12-16 01:53 Chile",
+  "fecha_utc": "2026-12-16 20:04:20 UTC",
+  "fecha_chile": "2026-12-16 17:04 Chile",
   "estado": "OK",
   "carpeta_destino": "apuntes_moodle",
   "push_multirepo_activo": true,
   "resumen": {
     "cursos_revisados": 6,
-    "nuevos_subidos": 0,
+    "nuevos_subidos": 1,
     "actualizados": 0,
     "sin_cambios": 137,
     "ignorados": 19,
@@ -1389,17 +1389,18 @@
     },
     "PROYECTOS-2026": {
       "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
-      "total_detectados": 41,
-      "nuevos": 0,
+      "total_detectados": 42,
+      "nuevos": 1,
       "actualizados": 0,
       "sin_cambios": 41,
       "resumen_ra": {
+        "General": 15,
         "RA1": 21,
-        "General": 14,
         "RA2": 6
       },
       "programa_ra_auto": {},
       "archivos": [
+        "Libro2.xlsx",
         "Clase1 (18 ago).pdf",
         "Clase2.pdf",
         "Clase3.pdf",
@@ -1443,6 +1444,18 @@
         "FERTILIZANTE CAPILAR.docx"
       ],
       "archivos_detalle": [
+        {
+          "archivo": "Libro2.xlsx",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "LITERATURA",
+          "ubicacion": "Sección del curso",
+          "paginas": null,
+          "tamano": "9 KB",
+          "titulo_detectado": "",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+          "ruta_repo": "apuntes_moodle/Libro2.xlsx"
+        },
         {
           "archivo": "Clase1 (18 ago).pdf",
           "ra": "RA1",
@@ -2005,9 +2018,41 @@
       ]
     }
   },
-  "novedades": [],
-  "novedades_detalle": [],
-  "avisos_texto": [],
+  "novedades": [
+    "[NUEVO] [General] PROYECTOS-2026/apuntes_moodle/Libro2.xlsx"
+  ],
+  "novedades_detalle": [
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "General",
+      "ra_motivo": "sin_match",
+      "repo": "PROYECTOS-2026",
+      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
+      "modulo": "LITERATURA",
+      "ubicacion": "Sección del curso",
+      "archivo": "Libro2.xlsx",
+      "paginas": null,
+      "tamano_txt": "9 KB",
+      "titulo_detectado": "",
+      "ruta_repo": "apuntes_moodle/Libro2.xlsx",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068"
+    }
+  ],
+  "avisos_texto": [
+    {
+      "repo": "PROYECTOS-2026",
+      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+      "nuevas_lineas": [
+        "obligatoria la asistencia",
+        "de al menos todas/as los/as integrantes de los 5",
+        "grupos",
+        "desde las 11:00hrs"
+      ],
+      "nuevos_links": [],
+      "es_urgente": false
+    }
+  ],
   "textos_cursos": {
     "GESTION-TRIBUTARIA-2026": {
       "lineas": [
@@ -2149,6 +2194,10 @@
     "PROYECTOS-2026": {
       "lineas": [
         "------------------------------------------------------------------------------------------------------------------------",
+        "obligatoria la asistencia",
+        "de al menos todas/as los/as integrantes de los 5",
+        "grupos",
+        "desde las 11:00hrs",
         "PAUTA TRABAJO FINAL",
         "Considerando la metodologia especifica y general, y lo señalado en durante la",
         "presentación",
