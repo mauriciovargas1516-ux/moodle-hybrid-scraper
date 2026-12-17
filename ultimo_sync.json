@@ -1,14 +1,14 @@
 {
-  "fecha_utc": "2026-12-16 20:04:20 UTC",
-  "fecha_chile": "2026-12-16 17:04 Chile",
+  "fecha_utc": "2026-12-17 02:54:21 UTC",
+  "fecha_chile": "2026-12-16 23:54 Chile",
   "estado": "OK",
   "carpeta_destino": "apuntes_moodle",
   "push_multirepo_activo": true,
   "resumen": {
     "cursos_revisados": 6,
-    "nuevos_subidos": 1,
+    "nuevos_subidos": 0,
     "actualizados": 0,
-    "sin_cambios": 137,
+    "sin_cambios": 138,
     "ignorados": 19,
     "errores": 0
   },
@@ -1390,9 +1390,9 @@
     "PROYECTOS-2026": {
       "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
       "total_detectados": 42,
-      "nuevos": 1,
+      "nuevos": 0,
       "actualizados": 0,
-      "sin_cambios": 41,
+      "sin_cambios": 42,
       "resumen_ra": {
         "General": 15,
         "RA1": 21,
@@ -2018,41 +2018,9 @@
       ]
     }
   },
-  "novedades": [
-    "[NUEVO] [General] PROYECTOS-2026/apuntes_moodle/Libro2.xlsx"
-  ],
-  "novedades_detalle": [
-    {
-      "etiqueta": "[NUEVO]",
-      "ra": "General",
-      "ra_motivo": "sin_match",
-      "repo": "PROYECTOS-2026",
-      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
-      "modulo": "LITERATURA",
-      "ubicacion": "Sección del curso",
-      "archivo": "Libro2.xlsx",
-      "paginas": null,
-      "tamano_txt": "9 KB",
-      "titulo_detectado": "",
-      "ruta_repo": "apuntes_moodle/Libro2.xlsx",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068"
-    }
-  ],
-  "avisos_texto": [
-    {
-      "repo": "PROYECTOS-2026",
-      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
-      "nuevas_lineas": [
-        "obligatoria la asistencia",
-        "de al menos todas/as los/as integrantes de los 5",
-        "grupos",
-        "desde las 11:00hrs"
-      ],
-      "nuevos_links": [],
-      "es_urgente": false
-    }
-  ],
+  "novedades": [],
+  "novedades_detalle": [],
+  "avisos_texto": [],
   "textos_cursos": {
     "GESTION-TRIBUTARIA-2026": {
       "lineas": [
