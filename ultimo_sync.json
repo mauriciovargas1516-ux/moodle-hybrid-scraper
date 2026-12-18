@@ -1,12 +1,12 @@
 {
-  "fecha_utc": "2026-12-18 07:24:08 UTC",
-  "fecha_chile": "2026-12-18 04:24 Chile",
+  "fecha_utc": "2026-12-18 16:31:11 UTC",
+  "fecha_chile": "2026-12-18 13:31 Chile",
   "estado": "OK",
   "carpeta_destino": "apuntes_moodle",
   "push_multirepo_activo": true,
   "resumen": {
     "cursos_revisados": 6,
-    "nuevos_subidos": 0,
+    "nuevos_subidos": 1,
     "actualizados": 0,
     "sin_cambios": 138,
     "ignorados": 19,
@@ -205,7 +205,7 @@
           "archivo": "1 Rentas Primera Segunda Categoria e.pdf",
           "ra": "RA3",
           "ra_motivo": "keyword_tema",
-          "modulo": "Tema 2",
+          "modulo": "Actividad : Evaluación Producto RA-02",
           "ubicacion": "Pestaña del curso",
           "paginas": 29,
           "tamano": "528 KB",
@@ -217,7 +217,7 @@
           "archivo": "2 Gastos Necesarios Aceptados e.pdf",
           "ra": "RA3",
           "ra_motivo": "pdf_contenido",
-          "modulo": "Tema 2",
+          "modulo": "Actividad : Evaluación Producto RA-02",
           "ubicacion": "Pestaña del curso",
           "paginas": 29,
           "tamano": "550 KB",
@@ -229,7 +229,7 @@
           "archivo": "3 Regimenes Tributarios Chile e.pdf",
           "ra": "RA3",
           "ra_motivo": "keyword_tema",
-          "modulo": "Tema 2",
+          "modulo": "Actividad : Evaluación Producto RA-02",
           "ubicacion": "Pestaña del curso",
           "paginas": 29,
           "tamano": "550 KB",
@@ -241,7 +241,7 @@
           "archivo": "4 Gastos Necesarios y Rechazados.pdf",
           "ra": "RA3",
           "ra_motivo": "pdf_contenido",
-          "modulo": "Tema 2",
+          "modulo": "Actividad : Evaluación Producto RA-02",
           "ubicacion": "Pestaña del curso",
           "paginas": 13,
           "tamano": "386 KB",
@@ -253,7 +253,7 @@
           "archivo": "5 Gestion Tributaria Toma Decisiones e.pdf",
           "ra": "RA3",
           "ra_motivo": "pdf_contenido",
-          "modulo": "Tema 2",
+          "modulo": "Actividad : Evaluación Producto RA-02",
           "ubicacion": "Pestaña del curso",
           "paginas": 29,
           "tamano": "512 KB",
@@ -265,7 +265,7 @@
           "archivo": "Caso 02-Andes Data Analytics SpA.pdf",
           "ra": "RA3",
           "ra_motivo": "pdf_contenido",
-          "modulo": "Tema 2",
+          "modulo": "Actividad : Evaluación Producto RA-02",
           "ubicacion": "Pestaña del curso",
           "paginas": 2,
           "tamano": "110 KB",
@@ -277,7 +277,7 @@
           "archivo": "Rubrica Informe Seleccion Regimen Tributario.pdf",
           "ra": "RA3",
           "ra_motivo": "keyword_tema",
-          "modulo": "Tema 2",
+          "modulo": "Actividad : Evaluación Producto RA-02",
           "ubicacion": "Pestaña del curso",
           "paginas": 2,
           "tamano": "63 KB",
@@ -289,7 +289,7 @@
           "archivo": "Rubrica Presentacion Oral.pdf",
           "ra": "RA3",
           "ra_motivo": "pdf_contenido",
-          "modulo": "Tema 2",
+          "modulo": "Actividad : Evaluación Producto RA-02",
           "ubicacion": "Pestaña del curso",
           "paginas": 2,
           "tamano": "81 KB",
@@ -1389,18 +1389,19 @@
     },
     "PROYECTOS-2026": {
       "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
-      "total_detectados": 42,
-      "nuevos": 0,
+      "total_detectados": 43,
+      "nuevos": 1,
       "actualizados": 0,
       "sin_cambios": 42,
       "resumen_ra": {
         "General": 15,
-        "RA1": 21,
-        "RA2": 6
+        "RA2": 7,
+        "RA1": 21
       },
       "programa_ra_auto": {},
       "archivos": [
         "Libro2.xlsx",
+        "EVALUACIÓN DE PRODUCTO RA2.pdf",
         "Clase1 (18 ago).pdf",
         "Clase2.pdf",
         "Clase3.pdf",
@@ -1455,6 +1456,18 @@
           "titulo_detectado": "",
           "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
           "ruta_repo": "apuntes_moodle/Libro2.xlsx"
+        },
+        {
+          "archivo": "EVALUACIÓN DE PRODUCTO RA2.pdf",
+          "ra": "RA2",
+          "ra_motivo": "archivo_explicito",
+          "modulo": "LITERATURA",
+          "ubicacion": "Sección del curso",
+          "paginas": 1,
+          "tamano": "110 KB",
+          "titulo_detectado": "EVALUACIÓN DE PRODUCTO",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+          "ruta_repo": "apuntes_moodle/EVALUACIÓN DE PRODUCTO RA2.pdf"
         },
         {
           "archivo": "Clase1 (18 ago).pdf",
@@ -1952,21 +1965,34 @@
     },
     "[2026]A1: Introducción al Deporte Paralímpico": {
       "curso": "[2026]A1: Introducción al Deporte Paralímpico",
-      "total_detectados": 4,
+      "total_detectados": 5,
       "nuevos": 0,
       "actualizados": 0,
       "sin_cambios": 0,
       "resumen_ra": {
-        "General": 4
+        "General": 5
       },
       "programa_ra_auto": {},
       "archivos": [
+        "Notas.pdf",
         "Entrevista para deportista.pdf",
         "Taller_II_Deporte_Paralimpico.pdf",
         "registro_asistencia.xlsx",
         "Introducción al deporte paralímpico.pdf"
       ],
       "archivos_detalle": [
+        {
+          "archivo": "Notas.pdf",
+          "ra": "General",
+          "ra_motivo": "sin_match",
+          "modulo": "Curse",
+          "ubicacion": "Sección del curso",
+          "paginas": 1,
+          "tamano": "107 KB",
+          "titulo_detectado": "Estudiante informe presentación Taller 1 Taller 2 Nota Talleres Nota final",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=6793",
+          "ruta_repo": "apuntes_moodle/Notas.pdf"
+        },
         {
           "archivo": "Entrevista para deportista.pdf",
           "ra": "General",
@@ -2018,25 +2044,27 @@
       ]
     }
   },
-  "novedades": [],
-  "novedades_detalle": [],
-  "avisos_texto": [
+  "novedades": [
+    "[NUEVO] [RA2] PROYECTOS-2026/apuntes_moodle/EVALUACIÓN DE PRODUCTO RA2.pdf"
+  ],
+  "novedades_detalle": [
     {
-      "repo": "DESARROLLO-Y-GESTION-TERRITORIAL-2026",
-      "curso": "[2026-2SEM] Desarrollo y Gestión Territorial",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4070",
-      "nuevas_lineas": [
-        "[TACHADO: Martes 24 de noviembre (Control-caso)]",
-        "[TACHADO: Martes 1 de diciembre (Control-caso)]",
-        "[TACHADO: VIERNES 4 DE DICIEMBRE]",
-        "[TACHADO: Lunes 14 y martes 15 de diciembre (Evaluación Producto RA2)]",
-        "PARTE I",
-        "PARTE II Producto RA2 - martes 22 de diciembre"
-      ],
-      "nuevos_links": [],
-      "es_urgente": true
+      "etiqueta": "[NUEVO]",
+      "ra": "RA2",
+      "ra_motivo": "archivo_explicito",
+      "repo": "PROYECTOS-2026",
+      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
+      "modulo": "LITERATURA",
+      "ubicacion": "Sección del curso",
+      "archivo": "EVALUACIÓN DE PRODUCTO RA2.pdf",
+      "paginas": 1,
+      "tamano_txt": "110 KB",
+      "titulo_detectado": "EVALUACIÓN DE PRODUCTO",
+      "ruta_repo": "apuntes_moodle/EVALUACIÓN DE PRODUCTO RA2.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068"
     }
   ],
+  "avisos_texto": [],
   "textos_cursos": {
     "GESTION-TRIBUTARIA-2026": {
       "lineas": [
