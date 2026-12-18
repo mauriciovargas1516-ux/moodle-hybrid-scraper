@@ -1,14 +1,14 @@
 {
-  "fecha_utc": "2026-12-18 16:31:11 UTC",
-  "fecha_chile": "2026-12-18 13:31 Chile",
+  "fecha_utc": "2026-12-18 20:52:00 UTC",
+  "fecha_chile": "2026-12-18 17:52 Chile",
   "estado": "OK",
   "carpeta_destino": "apuntes_moodle",
   "push_multirepo_activo": true,
   "resumen": {
     "cursos_revisados": 6,
-    "nuevos_subidos": 1,
+    "nuevos_subidos": 0,
     "actualizados": 0,
-    "sin_cambios": 138,
+    "sin_cambios": 139,
     "ignorados": 19,
     "errores": 0
   },
@@ -1390,9 +1390,9 @@
     "PROYECTOS-2026": {
       "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
       "total_detectados": 43,
-      "nuevos": 1,
+      "nuevos": 0,
       "actualizados": 0,
-      "sin_cambios": 42,
+      "sin_cambios": 43,
       "resumen_ra": {
         "General": 15,
         "RA2": 7,
@@ -2044,26 +2044,8 @@
       ]
     }
   },
-  "novedades": [
-    "[NUEVO] [RA2] PROYECTOS-2026/apuntes_moodle/EVALUACIÓN DE PRODUCTO RA2.pdf"
-  ],
-  "novedades_detalle": [
-    {
-      "etiqueta": "[NUEVO]",
-      "ra": "RA2",
-      "ra_motivo": "archivo_explicito",
-      "repo": "PROYECTOS-2026",
-      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
-      "modulo": "LITERATURA",
-      "ubicacion": "Sección del curso",
-      "archivo": "EVALUACIÓN DE PRODUCTO RA2.pdf",
-      "paginas": 1,
-      "tamano_txt": "110 KB",
-      "titulo_detectado": "EVALUACIÓN DE PRODUCTO",
-      "ruta_repo": "apuntes_moodle/EVALUACIÓN DE PRODUCTO RA2.pdf",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068"
-    }
-  ],
+  "novedades": [],
+  "novedades_detalle": [],
   "avisos_texto": [],
   "textos_cursos": {
     "GESTION-TRIBUTARIA-2026": {
