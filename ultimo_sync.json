@@ -1,6 +1,6 @@
 {
-  "fecha_utc": "2026-12-18 01:49:47 UTC",
-  "fecha_chile": "2026-12-17 22:49 Chile",
+  "fecha_utc": "2026-12-18 07:24:08 UTC",
+  "fecha_chile": "2026-12-18 04:24 Chile",
   "estado": "OK",
   "carpeta_destino": "apuntes_moodle",
   "push_multirepo_activo": true,
@@ -2020,7 +2020,23 @@
   },
   "novedades": [],
   "novedades_detalle": [],
-  "avisos_texto": [],
+  "avisos_texto": [
+    {
+      "repo": "DESARROLLO-Y-GESTION-TERRITORIAL-2026",
+      "curso": "[2026-2SEM] Desarrollo y Gestión Territorial",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4070",
+      "nuevas_lineas": [
+        "[TACHADO: Martes 24 de noviembre (Control-caso)]",
+        "[TACHADO: Martes 1 de diciembre (Control-caso)]",
+        "[TACHADO: VIERNES 4 DE DICIEMBRE]",
+        "[TACHADO: Lunes 14 y martes 15 de diciembre (Evaluación Producto RA2)]",
+        "PARTE I",
+        "PARTE II Producto RA2 - martes 22 de diciembre"
+      ],
+      "nuevos_links": [],
+      "es_urgente": true
+    }
+  ],
   "textos_cursos": {
     "GESTION-TRIBUTARIA-2026": {
       "lineas": [
@@ -2143,11 +2159,12 @@
         "[TACHADO: Martes 6 de octubre (Control-caso)]",
         "[TACHADO: Martes 20 de octubre (Evaluación Producto RA1)]",
         "[TACHADO: Martes 10 de noviembre (Control-caso)]",
-        "Martes 24 de noviembre (Control-caso)",
-        "[TACHADO: Martes 1 de diciembre]",
-        "(Control-caso)",
-        "VIERNES 4 DE DICIEMBRE",
-        "Lunes 14 y martes 15 de diciembre (Evaluación Producto RA2)"
+        "[TACHADO: Martes 24 de noviembre (Control-caso)]",
+        "[TACHADO: Martes 1 de diciembre (Control-caso)]",
+        "[TACHADO: VIERNES 4 DE DICIEMBRE]",
+        "[TACHADO: Lunes 14 y martes 15 de diciembre (Evaluación Producto RA2)]",
+        "PARTE I",
+        "PARTE II Producto RA2 - martes 22 de diciembre"
       ],
       "links_meet": []
     },
