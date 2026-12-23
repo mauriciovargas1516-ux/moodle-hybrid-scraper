@@ -1,12 +1,12 @@
 {
-  "fecha_utc": "2026-12-23 07:57:10 UTC",
-  "fecha_chile": "2026-12-23 04:57 Chile",
+  "fecha_utc": "2026-12-23 17:38:45 UTC",
+  "fecha_chile": "2026-12-23 14:38 Chile",
   "estado": "OK",
   "carpeta_destino": "apuntes_moodle",
   "push_multirepo_activo": true,
   "resumen": {
     "cursos_revisados": 6,
-    "nuevos_subidos": 0,
+    "nuevos_subidos": 1,
     "actualizados": 0,
     "sin_cambios": 139,
     "ignorados": 19,
@@ -1389,19 +1389,20 @@
     },
     "PROYECTOS-2026": {
       "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
-      "total_detectados": 43,
-      "nuevos": 0,
+      "total_detectados": 44,
+      "nuevos": 1,
       "actualizados": 0,
       "sin_cambios": 43,
       "resumen_ra": {
         "General": 15,
         "RA2": 7,
-        "RA1": 21
+        "RA1": 22
       },
       "programa_ra_auto": {},
       "archivos": [
         "Libro2.xlsx",
         "EVALUACIÓN DE PRODUCTO RA2.pdf",
+        "Notas Producto RA_2.pdf",
         "Clase1 (18 ago).pdf",
         "Clase2.pdf",
         "Clase3.pdf",
@@ -1468,6 +1469,18 @@
           "titulo_detectado": "EVALUACIÓN DE PRODUCTO",
           "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
           "ruta_repo": "apuntes_moodle/EVALUACIÓN DE PRODUCTO RA2.pdf"
+        },
+        {
+          "archivo": "Notas Producto RA_2.pdf",
+          "ra": "RA1",
+          "ra_motivo": "pdf_contenido",
+          "modulo": "LITERATURA",
+          "ubicacion": "Sección del curso",
+          "paginas": 3,
+          "tamano": "223 KB",
+          "titulo_detectado": "Informe Presentación Defensa",
+          "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+          "ruta_repo": "apuntes_moodle/Notas Producto RA_2.pdf"
         },
         {
           "archivo": "Clase1 (18 ago).pdf",
@@ -2044,8 +2057,26 @@
       ]
     }
   },
-  "novedades": [],
-  "novedades_detalle": [],
+  "novedades": [
+    "[NUEVO] [RA1] PROYECTOS-2026/apuntes_moodle/Notas Producto RA_2.pdf"
+  ],
+  "novedades_detalle": [
+    {
+      "etiqueta": "[NUEVO]",
+      "ra": "RA1",
+      "ra_motivo": "pdf_contenido",
+      "repo": "PROYECTOS-2026",
+      "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
+      "modulo": "LITERATURA",
+      "ubicacion": "Sección del curso",
+      "archivo": "Notas Producto RA_2.pdf",
+      "paginas": 3,
+      "tamano_txt": "223 KB",
+      "titulo_detectado": "Informe Presentación Defensa",
+      "ruta_repo": "apuntes_moodle/Notas Producto RA_2.pdf",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068"
+    }
+  ],
   "avisos_texto": [],
   "textos_cursos": {
     "GESTION-TRIBUTARIA-2026": {
