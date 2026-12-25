@@ -1,6 +1,6 @@
 {
-  "fecha_utc": "2026-12-25 08:13:48 UTC",
-  "fecha_chile": "2026-12-25 05:13 Chile",
+  "fecha_utc": "2026-12-25 17:25:49 UTC",
+  "fecha_chile": "2026-12-25 14:25 Chile",
   "estado": "OK",
   "carpeta_destino": "apuntes_moodle",
   "push_multirepo_activo": true,
@@ -8,9 +8,9 @@
     "cursos_revisados": 6,
     "nuevos_subidos": 0,
     "actualizados": 0,
-    "sin_cambios": 140,
+    "sin_cambios": 0,
     "ignorados": 19,
-    "errores": 0
+    "errores": 140
   },
   "repos": {
     "GESTION-TRIBUTARIA-2026": {
@@ -18,7 +18,7 @@
       "total_detectados": 28,
       "nuevos": 0,
       "actualizados": 0,
-      "sin_cambios": 28,
+      "sin_cambios": 0,
       "resumen_ra": {
         "RA1": 5,
         "RA2": 9,
@@ -411,7 +411,7 @@
       "total_detectados": 39,
       "nuevos": 0,
       "actualizados": 0,
-      "sin_cambios": 39,
+      "sin_cambios": 0,
       "resumen_ra": {
         "RA1": 20,
         "RA2": 17,
@@ -960,7 +960,7 @@
       "total_detectados": 29,
       "nuevos": 0,
       "actualizados": 0,
-      "sin_cambios": 29,
+      "sin_cambios": 0,
       "resumen_ra": {
         "General": 5,
         "RA1": 10,
@@ -1392,7 +1392,7 @@
       "total_detectados": 44,
       "nuevos": 0,
       "actualizados": 0,
-      "sin_cambios": 44,
+      "sin_cambios": 0,
       "resumen_ra": {
         "General": 15,
         "RA2": 7,
